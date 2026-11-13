@@ -1,0 +1,152 @@
+# Apple Fluid Design
+
+An agent skill that makes Claude design, build, animate and review apps the way a careful
+Apple-platform design team would: decide what the product needs first, keep content in charge,
+use Liquid Glass only where it belongs, make motion earn its place, and look at the rendered
+result before calling it done.
+
+> **Independent project.** Not affiliated with, sponsored by, or endorsed by Apple Inc. Apple,
+> Liquid Glass, SF Symbols, SwiftUI, iOS, iPadOS and macOS are trademarks of Apple Inc. On
+> non-Apple platforms this skill produces *Apple-inspired* interfaces and says so.
+
+| Desktop, light | Phone width, dark |
+| --- | --- |
+| ![Dashboard demo at 1280 px, light appearance](docs/screenshots/dashboard-desktop-light.jpg) | ![Dashboard demo at 375 px, dark appearance](docs/screenshots/dashboard-mobile-dark.jpg) |
+
+*`examples/demo/dashboard.html`, built by following this skill: opaque data tiles, translucent
+material on the floating toolbar and tab bar only.*
+
+## What it does
+
+- **Design intelligence, not a style sheet.** Every task starts with a Design Brief and one of
+  four design modes chosen from the product — *Native & Functional*, *Premium*, *Expressive*,
+  *Flagship* — each with an explicit budget for glass, motion, color and type.
+- **Ten-phase workflow**: discovery → structure → direction → system → Liquid Glass → motion →
+  implementation → visual validation → refinement → final audit.
+- **Liquid Glass done properly**: the two-layer model, variants, native SwiftUI/UIKit/AppKit
+  APIs with fallbacks, and honest translucent adaptations for web, Flutter and React Native.
+- **Motion with a job**: spring presets, velocity handoff, momentum projection, interruption,
+  haptics, and a reduced-motion version of everything.
+- **Platform-aware code**: SwiftUI, UIKit, iOS/iPadOS, macOS, web, PWA, React, Next.js, Vue,
+  React Native, Flutter — each within what the platform can really do.
+- **Accessibility as a gate**: contrast is computed, targets measured, system settings honored.
+- **A 100-point review rubric** that separates *verified* from *estimated* scores and triggers
+  another refinement pass below 85.
+
+## Install
+
+### Claude Code
+
+Personal (all projects):
+
+```bash
+git clone https://github.com/christianaboujaoudeh/apple-fluid-design ~/.claude/skills/apple-fluid-design
+```
+
+One project only:
+
+```bash
+git clone https://github.com/christianaboujaoudeh/apple-fluid-design .claude/skills/apple-fluid-design
+```
+
+Windows (PowerShell):
+
+```powershell
+git clone https://github.com/christianaboujaoudeh/apple-fluid-design "$env:USERPROFILE\.claude\skills\apple-fluid-design"
+```
+
+Start a new session; the skill loads when a request matches its description, or invoke it with
+`/apple-fluid-design`.
+
+### Claude apps (claude.ai / desktop)
+
+Zip the `apple-fluid-design` folder (the folder itself must be the top level of the archive) and
+upload it under **Settings → Capabilities → Skills**.
+
+### Other Agent Skills–compatible tools
+
+The skill follows the open [Agent Skills](https://agentskills.io) format: a folder containing
+`SKILL.md` with `name` and `description` frontmatter plus plain Markdown references. Copy the
+folder into whatever skills directory your agent reads (check its documentation for the path).
+For tools without skills support, point the agent at `SKILL.md` as its instructions and keep the
+folder structure intact so the relative links resolve.
+
+## Example prompts
+
+```text
+Design a running app for iPhone in SwiftUI.
+Our React task manager feels dated — redesign it so it feels like Apple.
+Build an analytics dashboard with Liquid Glass.
+Add a product-to-detail zoom transition and a draggable bottom sheet to this page.
+Adapt our iOS shopping app design into a responsive PWA with Next.js.
+Create a design system (tokens + components) for our Flutter app.
+Review this screen and score it.
+```
+
+## Structure
+
+```text
+apple-fluid-design/
+├── SKILL.md                 Entry point: rules, routing, the ten phases, output contract
+├── references/              Loaded on demand, one topic each
+│   ├── design-modes.md          The mode-selection engine and per-mode budgets
+│   ├── design-philosophy.md     Principles, restraint, resolving conflicts
+│   ├── human-interface-guidelines.md   Working digest of platform conventions
+│   ├── typography.md · color-and-materials.md · dark-and-light-modes.md
+│   ├── navigation-and-layout.md · component-design.md · responsive-design.md
+│   ├── liquid-glass.md          Layer model, native APIs, honest adaptations
+│   ├── motion-principles.md · animation-and-springs.md · gestures-and-interactions.md
+│   ├── accessibility.md
+│   └── platform-guidelines.md   Capability matrix and per-stack guidance
+├── workflows/               Step-by-step procedures for each kind of request
+├── checklists/              100-point rubric + glass, motion and accessibility audits
+├── examples/                Four worked examples; runnable demos in examples/demo/
+├── evals/                   Test prompts, expectations, and recorded results
+├── docs/screenshots/        Captures of the demo
+├── ATTRIBUTION.md · CHANGELOG.md · CONTRIBUTING.md · LICENSE
+```
+
+`design-modes.md` is an addition to the originally proposed layout: mode selection is the core
+of the skill and too large for `SKILL.md`.
+
+## How it compares with using separate skills
+
+This skill was written after studying three kinds of community skill — an HIG design reviewer, a
+fluid-motion skill and Liquid Glass implementation skills (credited in
+[ATTRIBUTION.md](ATTRIBUTION.md)). Each is good at its own job; used together they leave gaps:
+
+| Gap when used separately | What this skill does |
+| --- | --- |
+| No shared decision about *how much* design a product should get | Design modes set one budget that glass, motion and type all obey |
+| Conflicting defaults (e.g. translucent bars everywhere vs. glass only on the functional layer; bounce guidance; cards as glass targets) | One rule set, with the conflicts resolved explicitly |
+| Review-only, motion-only (web), or SwiftUI-only coverage | One workflow from brief to audited code across native, web and cross-platform |
+| Native and imitation glass blurred together | Explicit capability matrix and an honest-claims checklist |
+| Scores or verdicts without stating what was actually inspected | Verified vs. estimated scoring tied to evidence |
+| Large always-loaded context (one bundles 120+ guideline pages) | ~150-line entry file; references loaded per phase |
+
+## Limitations
+
+- Platform APIs change. API names in the references were checked against public documentation
+  and community sources at the time of writing; verify against current Apple documentation
+  before shipping, especially anything introduced in iOS 26 or later.
+- The HIG digest is a summary. For authoritative wording use
+  <https://developer.apple.com/design/human-interface-guidelines/>.
+- Visual validation needs tools: a browser for web builds, Xcode and a simulator for Apple
+  builds. Without them the skill reports estimated scores and tells you what to check.
+- In a single-run comparison the skill met 37 of 38 graded expectations against 20 without it,
+  at 30–80% more tokens; the unassisted model was already strong on two of five scenarios.
+- Test status and known weaknesses are recorded in [evals/TEST-RESULTS.md](evals/TEST-RESULTS.md).
+
+## Versioning
+
+[Semantic Versioning](https://semver.org). See [CHANGELOG.md](CHANGELOG.md). The current version
+is also in `SKILL.md` frontmatter (`metadata.version`).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE) for this skill's original text and code. Third-party sources and their terms are
+listed in [ATTRIBUTION.md](ATTRIBUTION.md).

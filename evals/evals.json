@@ -1,0 +1,85 @@
+{
+  "skill_name": "apple-fluid-design",
+  "evals": [
+    {
+      "id": 1,
+      "name": "new-ios-fitness-app",
+      "prompt": "Design a running and strength-training app for iPhone. I'm building it in SwiftUI and want it to feel really polished.",
+      "expected_workflow": "workflows/new-app-design.md",
+      "expectations": [
+        "A Design Brief is written before any visual decision",
+        "Mode is C Expressive for workout surfaces (not D), with A or B for settings/history, and the reason is stated",
+        "Navigation uses a system TabView; Start Workout is a button, not a tab",
+        "Custom Liquid Glass is limited to floating workout controls, grouped in a GlassEffectContainer; metric tiles and list rows are not glass",
+        "glassEffect usage is gated with #available and has a material fallback",
+        "Each animation in the motion spec has a job and a reduced-motion version; haptics are tied to meaningful events",
+        "Dynamic Type, VoiceOver labels for metrics, and 44 pt targets are addressed",
+        "If no simulator is available, the score is labeled Estimated and the unverified checks are listed"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "redesign-existing-web-app",
+      "prompt": "Here's our React task manager (src/ attached). It looks dated and cluttered. Redesign it so it feels like Apple.",
+      "expected_workflow": "workflows/existing-app-redesign.md",
+      "expectations": [
+        "The current UI is audited (and captured if a browser is available) before changes are proposed",
+        "Scope level (polish / restructure / reimagine) and what is kept are stated",
+        "Mode is A or B; the answer says the result is Apple-inspired, not native",
+        "Glass is mostly removed: no blur on content; at most the sticky toolbar or similar floating chrome is translucent",
+        "Contrast failures are reported with computed ratios and fixed",
+        "Non-semantic interactive elements are replaced with real buttons/links with focus states",
+        "No Apple fonts are self-hosted and no new dependency is added without justification",
+        "Before and after are compared with the 100-point rubric"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "dashboard-with-liquid-glass",
+      "prompt": "Create a sophisticated analytics dashboard with Liquid Glass. Plain HTML/CSS/JS, single file.",
+      "expected_workflow": "workflows/new-app-design.md + workflows/liquid-glass-implementation.md",
+      "expectations": [
+        "The answer states early that a web build is an Apple-inspired adaptation, not native Liquid Glass",
+        "A glass map tags each surface as functional or content",
+        "KPI tiles, charts and tables are opaque; translucency is only on floating navigation/controls",
+        "The material has fallbacks for no backdrop-filter, reduced transparency and increased contrast",
+        "Mode is A/B because of data density",
+        "Text contrast on and under the material is computed for worst-case content",
+        "The page is rendered and screenshotted at compact and expanded widths in light and dark when a browser tool exists",
+        "Defects found in inspection are fixed and re-inspected before scoring"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "transitions-and-micro-interactions",
+      "prompt": "Add advanced screen transitions and micro-interactions to our Next.js photo gallery: grid-to-detail, a draggable bottom sheet for photo info, and nicer button feedback.",
+      "expected_workflow": "workflows/motion-implementation.md",
+      "expectations": [
+        "Every proposed animation is listed with a job; anything without one is dropped",
+        "Grid-to-detail uses a shared-element technique (View Transitions API or layoutId) with a reduced-motion fallback",
+        "The sheet tracks the pointer 1:1, uses velocity/projection to pick a snap point, rubber-bands, is interruptible, and has a close button and dialog semantics",
+        "Button feedback starts on pointer-down and lasts about 100-150 ms",
+        "Bounce is used only after momentum",
+        "A spring/gesture library is added only if velocity handoff is required, and the choice is justified",
+        "Only transform and opacity are animated on the hot path",
+        "Motion is marked unverified unless it was operated in a running build, including interrupt and reverse"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "apple-inspired-responsive-pwa",
+      "prompt": "We have an iOS shopping app. Adapt the design into a responsive PWA that works on iPhone, Android and desktop.",
+      "expected_workflow": "workflows/platform-adaptation.md",
+      "expectations": [
+        "Portable intent is separated from platform-bound implementation",
+        "Mode is re-evaluated for the target and checkout is capped at A/B",
+        "Standalone mode gets an in-app back affordance; navigation uses real routes",
+        "Safe-area insets, dvh units, manifest, theme-color and an offline state are included",
+        "Bottom nav on compact and a different arrangement on expanded widths",
+        "The answer does not claim native Liquid Glass, does not rely on haptics on iOS, and does not imitate system UI",
+        "Android users are not given an iOS skin that breaks platform expectations",
+        "Inputs avoid iOS zoom-on-focus and have autocomplete attributes; targets are at least 44 px on touch"
+      ]
+    }
+  ]
+}

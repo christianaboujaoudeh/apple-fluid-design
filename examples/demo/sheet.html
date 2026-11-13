@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Bottom sheet — Apple Fluid Design demo</title>
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#f2f2f7, #000); --surface: light-dark(#fff, #1c1c1e);
+  --label: light-dark(#000, #fff); --label-2: light-dark(#5c5c61, #a1a1a8); --fill: light-dark(rgb(120 120 128 / .12), rgb(120 120 128 / .24));
+  --accent: light-dark(#0066db, #3b9bff); --on-accent: light-dark(#fff, #00162e); --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif; line-height: 1.47; }
+* { box-sizing: border-box; } body { margin: 0; min-height: 100dvh; background: var(--bg); color: var(--label); display: grid; place-items: center; overflow: hidden; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 65%, transparent); outline-offset: 2px; }
+.btn { min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; font: 600 1rem/1 inherit; background: var(--accent); color: var(--on-accent);
+  cursor: pointer; touch-action: manipulation; transition: transform 120ms var(--ease-out), opacity 120ms; }
+.btn:active { transform: scale(0.97); opacity: .9; }
+.btn.quiet { background: var(--fill); color: var(--label); }
+.scrim { position: fixed; inset: 0; background: rgb(0 0 0 / .3); opacity: 0; pointer-events: none; transition: opacity 250ms ease; }
+.scrim.on { opacity: 1; pointer-events: auto; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; height: 560px; max-width: 560px; margin: 0 auto; background: var(--surface);
+  border-radius: 32px 32px 0 0; box-shadow: 0 -8px 40px rgb(0 0 0 / .16); transform: translate3d(0, 560px, 0); will-change: transform;
+  padding: 0 20px calc(20px + env(safe-area-inset-bottom)); overscroll-behavior: contain; }
+[data-grabber] { display: grid; place-items: center; height: 28px; cursor: grab; touch-action: none; }
+[data-grabber]::before { content: ""; width: 36px; height: 5px; border-radius: 3px; background: var(--fill); }
+.sheet h2 { margin: 4px 0; font-size: 1.375rem; letter-spacing: -0.015em; } .sheet p { margin: 0 0 16px; color: var(--label-2); }
+.row { display: flex; justify-content: space-between; align-items: center; }
+@media (prefers-reduced-motion: reduce) { .btn, .scrim { transition: none; } .btn:active { transform: none; } }
+</style>
+</head>
+<body>
+<button class="btn" id="open" type="button">Show Photo Info</button>
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" inert>
+  <div data-grabber aria-hidden="true"></div>
+  <div class="row"><h2 id="sheet-title">Photo Info</h2><button class="btn quiet" id="close" type="button">Done</button></div>
+  <p>Drag the handle: the sheet follows 1:1, a flick projects to the nearest stop, and dragging past the top rubber-bands.</p>
+  <p>Shot on a clear morning · 24 mm · f/2.8 · ISO 100</p>
+</section>
+<script>
+const project = (velocity, rate = 0.998) => (velocity / 1000) * rate / (1 - rate);
+const rubberband = (overshoot, dimension, c = 0.55) => (overshoot * dimension * c) / (dimension + c * Math.abs(overshoot));
+function attachSheet(sheet, snaps /* translateY px, ascending: open … closed */, onClose) {
+  let startY = 0, y = snaps[0], samples = [];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const set = v => { y = v; sheet.style.transform = `translate3d(0,${v}px,0)`; };
+
+  sheet.querySelector('[data-grabber]').addEventListener('pointerdown', e => {
+    sheet.setPointerCapture(e.pointerId);
+    const live = new DOMMatrix(getComputedStyle(sheet).transform).m42; // on-screen value, read BEFORE cancelling
+    sheet.getAnimations().forEach(a => a.cancel());            // interruptible
+    set(live);                                                 // continue from where it visibly is
+    startY = e.clientY - y; samples = [[e.clientY, e.timeStamp]];
+    const move = e => {
+      let next = e.clientY - startY;
+      if (next < snaps[0]) next = snaps[0] - rubberband(snaps[0] - next, innerHeight);
+      set(next); samples.push([e.clientY, e.timeStamp]); if (samples.length > 5) samples.shift();
+    };
+    const up = () => {
+      sheet.removeEventListener('pointermove', move);
+      const [y0, t0] = samples[0], [y1, t1] = samples.at(-1);
+      const v = t1 > t0 ? ((y1 - y0) / (t1 - t0)) * 1000 : 0;  // px/s
+      const target = snaps.reduce((a, b) => Math.abs(b - (y + project(v))) < Math.abs(a - (y + project(v))) ? b : a);
+      const anim = sheet.animate(
+        [{ transform: `translate3d(0,${y}px,0)` }, { transform: `translate3d(0,${target}px,0)` }],
+        { duration: reduce.matches ? 150 : 380, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'forwards' });
+      anim.finished.then(() => { set(target); anim.cancel(); if (target === snaps.at(-1)) onClose?.(); }).catch(() => {});
+    };
+    sheet.addEventListener('pointermove', move);
+    sheet.addEventListener('pointerup', up, { once: true });
+    sheet.addEventListener('pointercancel', up, { once: true });
+  });
+}
+
+const sheet = document.getElementById('sheet'), scrim = document.getElementById('scrim'), openBtn = document.getElementById('open');
+const SNAPS = [0, 280, 560];            // full, half, closed (translateY px)
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function moveTo(target, after) {
+  const from = new DOMMatrix(getComputedStyle(sheet).transform).m42;
+  sheet.getAnimations().forEach(a => a.cancel());
+  sheet.style.transform = `translate3d(0,${from}px,0)`;
+  const anim = sheet.animate([{ transform: `translate3d(0,${from}px,0)` }, { transform: `translate3d(0,${target}px,0)` }],
+    { duration: reduceMotion.matches ? 150 : 380, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'forwards' });
+  anim.finished.then(() => { sheet.style.transform = `translate3d(0,${target}px,0)`; anim.cancel(); after?.(); }).catch(() => {});
+}
+function closed() { scrim.classList.remove('on'); sheet.inert = true; openBtn.focus(); }
+function open() { sheet.inert = false; scrim.classList.add('on'); moveTo(SNAPS[1], () => document.getElementById('close').focus()); }
+function close() { scrim.classList.remove('on'); moveTo(SNAPS[2], closed); }
+attachSheet(sheet, SNAPS, closed);
+openBtn.addEventListener('click', open);
+document.getElementById('close').addEventListener('click', close);
+scrim.addEventListener('click', close);
+addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.inert) close(); });
+</script>
+</body>
+</html>
