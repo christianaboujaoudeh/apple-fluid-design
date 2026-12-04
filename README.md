@@ -12,6 +12,12 @@ security before writing code, and look at the rendered result before calling it 
 > Liquid Glass, SF Symbols, SwiftUI, iOS, iPadOS and macOS are trademarks of Apple Inc. On
 > non-Apple platforms this skill produces *Apple-inspired* interfaces and says so.
 
+[![Watch the 86-second tour of Apple Fluid Design](docs/media/thumbnail.png)](docs/media/apple-fluid-design-promo.mp4)
+
+*86-second tour (1080p, no audio): design modes, Liquid Glass, motion, engineering, a real
+security audit and the three quality gates. Click the image to open the video. How it was
+made, and which data it shows: [docs/media/storyboard.md](docs/media/storyboard.md).*
+
 | Desktop, light | Phone width, dark |
 | --- | --- |
 | ![Dashboard demo at 1280 px, light appearance](docs/screenshots/dashboard-desktop-light.jpg) | ![Dashboard demo at 375 px, dark appearance](docs/screenshots/dashboard-mobile-dark.jpg) |
@@ -129,6 +135,7 @@ apple-fluid-design/
 ├── examples/                Four worked examples; runnable demos in examples/demo/
 ├── evals/                   Ten scenarios (five design, five security), fixtures, results
 ├── docs/screenshots/        Captures of the demo
+├── docs/media/              Promo video, thumbnail, storyboard and the source that renders them
 ├── ATTRIBUTION.md · CHANGELOG.md · CONTRIBUTING.md · LICENSE
 ```
 

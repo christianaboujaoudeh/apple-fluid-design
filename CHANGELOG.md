@@ -16,6 +16,8 @@ Format: [Keep a Changelog](https://keepachangelog.com). Versioning: [SemVer](htt
   design rubric).
 - Five security eval scenarios (6–10) with intentionally vulnerable fixtures in
   `evals/security-fixtures/`.
+- Promo video `docs/media/apple-fluid-design-promo.mp4` (86 s, 1080p30), thumbnail, storyboard,
+  and the deterministic HTML source plus render script in `docs/media/video-assets/`.
 
 ### Changed
 - The ten phases are now: discovery, product structure, design, Liquid Glass, motion, security

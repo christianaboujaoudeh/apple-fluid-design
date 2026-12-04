@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Apple Fluid Design — promo film</title>
+<!--
+  Deterministic film. render(t) sets the whole frame for time t (seconds).
+  Rendered frame-by-frame by render.mjs. Open with ?t=12.5 to preview one moment,
+  ?play to preview in real time, ?thumb for the README thumbnail.
+-->
+<style>
+:root {
+  --bg: #04060b; --blue: #3d8bff; --blue2: #7cc4ff; --silver: #c9d1dc; --dim: #8a94a6;
+  --white: #f4f7fb; --red: #ff5a5f; --green: #3ddc97; --amber: #ffb340;
+  --display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --text: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mono: "Cascadia Code", "Cascadia Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+body { font-family: var(--text); color: var(--white); -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; inset: 0; overflow: hidden; }
+
+/* background */
+.bgglow { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; will-change: transform; }
+#g1 { width: 900px; height: 900px; background: radial-gradient(circle, #1f5dff 0%, transparent 65%); }
+#g2 { width: 800px; height: 800px; background: radial-gradient(circle, #0e3a8a 0%, transparent 65%); }
+#g3 { width: 600px; height: 600px; background: radial-gradient(circle, #7a8aa8 0%, transparent 70%); opacity: .18; }
+#grid { position: absolute; inset: -200px; background-image:
+  linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 80px 80px; mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%); }
+#vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.65) 100%); pointer-events: none; z-index: 50; }
+
+.scene { position: absolute; inset: 0; display: none; }
+.eyebrow { position: absolute; left: 140px; top: 96px; font: 600 22px/1 var(--text); letter-spacing: .22em; color: var(--blue); text-transform: uppercase; }
+.eyebrow b { color: var(--dim); font-weight: 600; margin-right: 18px; }
+.heading { position: absolute; left: 140px; top: 136px; font: 600 64px/1.1 var(--display); letter-spacing: -.01em; color: var(--white); }
+.caption { position: absolute; left: 140px; bottom: 84px; font: 400 30px/1.3 var(--text); color: var(--silver); }
+.small { font: 400 22px/1.35 var(--text); color: var(--dim); }
+
+.glass { background: linear-gradient(160deg, rgba(255,255,255,.11), rgba(255,255,255,.04));
+  border: 1px solid rgba(255,255,255,.14); border-radius: 28px;
+  -webkit-backdrop-filter: blur(28px) saturate(160%); backdrop-filter: blur(28px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 30px 80px rgba(0,0,0,.45); }
+.solid { background: #0d1220; border: 1px solid rgba(255,255,255,.08); border-radius: 24px; }
+.abs { position: absolute; }
+.mono { font-family: var(--mono); }
+
+/* scene 1 */
+#logo { position: absolute; left: 50%; top: 300px; width: 200px; height: 200px; margin-left: -100px; border-radius: 58px; overflow: hidden;
+  box-shadow: 0 0 120px rgba(61,139,255,.55), inset 0 1px 0 rgba(255,255,255,.5); }
+#logo .fluid { position: absolute; inset: -40%; background: conic-gradient(from 0deg, #1d5bff, #7cc4ff, #e8edf5, #3d8bff, #0b2a6b, #1d5bff); }
+#logo .gl { position: absolute; inset: 0; border-radius: 58px; background: linear-gradient(170deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.08) 42%, rgba(255,255,255,0) 60%);
+  border: 1.5px solid rgba(255,255,255,.45); }
+#logo .drop { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50% 50% 50% 8%; transform: rotate(-45deg);
+  background: rgba(4,8,20,.35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: 1.5px solid rgba(255,255,255,.6); }
+#title { position: absolute; left: 0; right: 0; top: 570px; text-align: center; font: 600 92px/1 var(--display); letter-spacing: .26em; padding-left: .26em; }
+#title span { display: inline-block; }
+#subtitle { position: absolute; left: 0; right: 0; top: 700px; text-align: center; font: 300 40px/1.2 var(--display); color: var(--silver); letter-spacing: .01em; }
+
+/* scene 2 */
+#brief { left: 140px; top: 270px; width: 860px; height: 560px; padding: 44px 52px; }
+#brief h3, .cardlabel { font: 600 20px/1 var(--text); letter-spacing: .2em; color: var(--blue); margin-bottom: 30px; }
+#briefLines { font: 400 27px/1.75 var(--mono); color: var(--silver); white-space: pre; }
+#briefLines .k { color: var(--dim); }
+#briefLines .v { color: var(--white); }
+#briefLines .hl { color: var(--blue2); font-weight: 600; }
+.mode { width: 370px; height: 262px; padding: 30px 32px; }
+.mode .L { font: 600 64px/1 var(--display); color: var(--white); }
+.mode .N { font: 600 30px/1.2 var(--display); margin-top: 14px; }
+.mode .S { font: 400 23px/1.35 var(--text); color: var(--dim); margin-top: 10px; }
+.mode .tag { position: absolute; right: 24px; top: 26px; font: 600 18px/1 var(--text); letter-spacing: .12em; color: var(--blue); padding: 10px 14px; border-radius: 99px; background: rgba(61,139,255,.15); }
+
+/* scene 3 */
+.trow { display: flex; align-items: baseline; justify-content: space-between; width: 860px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+.trow .meta { font: 400 22px/1 var(--mono); color: var(--dim); }
+.device { background: #0b0f1a; border: 2px solid rgba(255,255,255,.16); box-shadow: 0 40px 90px rgba(0,0,0,.5); overflow: hidden; }
+.wf-row { height: 54px; border-bottom: 1px solid rgba(255,255,255,.06); display: flex; align-items: center; padding: 0 18px; gap: 14px; font: 400 19px/1 var(--text); color: var(--silver); }
+.wf-row i { width: 30px; height: 30px; border-radius: 8px; background: rgba(61,139,255,.35); display: inline-block; }
+.wf-row span { margin-left: auto; color: var(--dim); }
+.btnp { background: var(--blue); color: white; font: 600 20px/1 var(--text); border-radius: 14px; display: grid; place-items: center; }
+.seg { background: rgba(255,255,255,.08); border-radius: 10px; display: flex; padding: 3px; gap: 3px; }
+.seg b { flex: 1; text-align: center; font: 500 16px/30px var(--text); color: var(--silver); border-radius: 8px; }
+.seg b.on { background: rgba(255,255,255,.18); color: white; }
+
+/* scene 4 */
+#win { left: 300px; top: 240px; width: 1320px; height: 780px; border-radius: 26px; overflow: hidden; }
+#winbar { height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 22px; background: rgba(255,255,255,.06); border-bottom: 1px solid rgba(255,255,255,.08); }
+#winbar i { width: 14px; height: 14px; border-radius: 50%; background: rgba(255,255,255,.22); }
+#winbar .url { margin-left: 24px; font: 400 19px/1 var(--mono); color: var(--dim); }
+iframe { border: 0; display: block; background: #000; }
+.callout { font: 600 22px/1.2 var(--text); padding: 14px 20px; border-radius: 16px; white-space: nowrap; }
+.callout.g { color: var(--white); background: rgba(61,139,255,.92); }
+.callout.o { color: #0a0f1a; background: rgba(230,236,245,.95); }
+.plane { width: 980px; height: 560px; border-radius: 30px; }
+
+/* scene 5 */
+#phone { left: 250px; top: 250px; width: 390px; height: 790px; border-radius: 64px; padding: 14px; background: #10141e; border: 2px solid rgba(255,255,255,.18); box-shadow: 0 50px 120px rgba(0,0,0,.6); }
+#screen { position: relative; width: 100%; height: 100%; border-radius: 52px; overflow: hidden; background: linear-gradient(180deg, #0f1b33 0%, #0a0f1c 100%); }
+#sheet { position: absolute; left: 0; right: 0; height: 800px; border-radius: 34px 34px 0 0; padding: 14px 26px; }
+#grab { width: 64px; height: 7px; border-radius: 4px; background: rgba(255,255,255,.45); margin: 0 auto 22px; }
+#finger { position: absolute; width: 74px; height: 74px; border-radius: 50%; background: rgba(255,255,255,.28); border: 2px solid rgba(255,255,255,.7); box-shadow: 0 0 30px rgba(124,196,255,.6); }
+.bul { font: 400 30px/1.3 var(--text); color: var(--silver); display: flex; gap: 18px; align-items: baseline; }
+.bul::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); flex: none; transform: translateY(-4px); }
+
+/* scene 6 */
+.node { height: 92px; padding: 0 34px; display: flex; align-items: center; gap: 16px; font: 600 28px/1 var(--display); border-radius: 46px; }
+.node em { font: 600 19px/1 var(--mono); font-style: normal; color: var(--blue2); }
+pre.code { font: 400 23px/1.6 var(--mono); color: #d6deea; white-space: pre; }
+.kw { color: #ff7ab2; } .ty { color: #7cc4ff; } .fn { color: #b4e1a4; } .cm { color: #6c7686; } .st { color: #ffb86b; }
+.arch { width: 210px; height: 120px; display: grid; place-items: center; text-align: center; font: 600 24px/1.25 var(--display); }
+.arch small { display: block; font: 400 18px/1.3 var(--text); color: var(--dim); margin-top: 6px; }
+
+/* scene 7 */
+.ln { display: flex; gap: 22px; padding: 0 22px; border-radius: 8px; }
+.ln span:last-child { white-space: pre; }
+.ln .n { width: 34px; text-align: right; color: #56607a; flex: none; }
+.badge { display: inline-block; font: 700 20px/1 var(--text); letter-spacing: .14em; padding: 10px 16px; border-radius: 10px; }
+.frow { display: flex; gap: 18px; font: 400 23px/1.45 var(--text); color: var(--silver); margin-top: 12px; }
+.frow b { width: 170px; flex: none; color: var(--dim); font-weight: 500; }
+.chip { font: 500 21px/1 var(--text); padding: 13px 20px; border-radius: 99px; border: 1px solid rgba(255,255,255,.14); color: var(--dim); background: rgba(255,255,255,.04); white-space: nowrap; }
+.chip.on { color: var(--white); border-color: rgba(61,139,255,.7); background: rgba(61,139,255,.18); }
+
+/* scene 8 */
+.engine { width: 500px; height: 560px; padding: 44px; text-align: center; }
+.engine h4 { font: 600 24px/1 var(--text); letter-spacing: .2em; color: var(--silver); }
+.engine .big { font: 600 72px/1 var(--display); margin-top: 26px; }
+.engine .sub { font: 400 23px/1.4 var(--text); color: var(--dim); margin-top: 16px; }
+.ring { width: 230px; height: 230px; margin: 34px auto 0; position: relative; }
+.ring svg { width: 230px; height: 230px; transform: rotate(-90deg); }
+.ring .lbl { position: absolute; inset: 0; display: grid; place-items: center; font: 600 56px/1 var(--display); }
+
+/* scene 9 */
+#ba { left: 210px; top: 250px; width: 1500px; height: 760px; border-radius: 26px; overflow: hidden; }
+#baHandle { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: white; box-shadow: 0 0 24px rgba(255,255,255,.8); }
+#baHandle i { position: absolute; top: 50%; left: 50%; width: 58px; height: 58px; margin: -29px; border-radius: 50%; background: rgba(255,255,255,.95); }
+
+/* scene 10 */
+#tag { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font: 600 76px/1 var(--display); letter-spacing: .08em; }
+#tag span { display: inline-block; margin: 0 18px; }
+#name { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font: 600 54px/1 var(--display); letter-spacing: .3em; padding-left: .3em; color: var(--silver); }
+#gh { position: absolute; left: 50%; top: 660px; transform: translateX(-50%); padding: 26px 44px; border-radius: 99px; font: 500 34px/1 var(--mono); white-space: nowrap; }
+#avail { position: absolute; left: 0; right: 0; top: 610px; text-align: center; font: 600 22px/1 var(--text); letter-spacing: .24em; color: var(--blue); }
+#indep { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; }
+#logo10 { position: absolute; left: 50%; top: 400px; width: 84px; height: 84px; margin-left: -42px; border-radius: 24px; overflow: hidden; box-shadow: 0 0 60px rgba(61,139,255,.5); }
+#logo10 .fluid { position: absolute; inset: -40%; background: conic-gradient(from 0deg, #1d5bff, #7cc4ff, #e8edf5, #3d8bff, #0b2a6b, #1d5bff); }
+#logo10 .gl { position: absolute; inset: 0; border-radius: 24px; background: linear-gradient(170deg, rgba(255,255,255,.55), rgba(255,255,255,0) 60%); border: 1px solid rgba(255,255,255,.45); }
+#fade { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 60; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bgglow" id="g1"></div><div class="bgglow" id="g2"></div><div class="bgglow" id="g3"></div>
+  <div id="grid"></div>
+
+  <!-- 1 INTRO -->
+  <section class="scene" id="s1">
+    <div id="logo"><div class="fluid"></div><div class="drop"></div><div class="gl"></div></div>
+    <div id="title"></div>
+    <div id="subtitle">One intelligence. Every layer of application design.</div>
+  </section>
+
+  <!-- 2 DESIGN INTELLIGENCE -->
+  <section class="scene" id="s2">
+    <div class="eyebrow"><b>02</b>Design intelligence</div>
+    <div class="heading">Analyze the product. Then decide.</div>
+    <div class="abs glass" id="brief"><h3>DESIGN BRIEF</h3><div id="briefLines"></div></div>
+    <div class="abs glass mode" id="mA"><div class="L">A</div><div class="N">Native &amp; Functional</div><div class="S">Tools, utilities, forms. System everything, minimal motion.</div><div class="tag" id="tA">TABLES</div></div>
+    <div class="abs glass mode" id="mB"><div class="L">B</div><div class="N">Premium</div><div class="S">Sells on quality. Refined type, subtle glass, gentle springs.</div><div class="tag" id="tB">SUMMARY</div></div>
+    <div class="abs glass mode" id="mC"><div class="L">C</div><div class="N">Expressive</div><div class="S">Brand-led, fitness, media. Richer gesture motion.</div></div>
+    <div class="abs glass mode" id="mD"><div class="L">D</div><div class="N">Flagship</div><div class="S">Launches, hero pages. Spatial, choreographed.</div></div>
+    <div class="caption" id="c2">Each mode sets one budget for glass, motion, colour and type.</div>
+  </section>
+
+  <!-- 3 APPLE DESIGN -->
+  <section class="scene" id="s3">
+    <div class="eyebrow"><b>03</b>Apple design</div>
+    <div class="heading">Craft, from the type scale up.</div>
+    <div class="abs" id="spec" style="left:140px; top:290px;"></div>
+    <div class="abs device" id="wfPhone" style="left:1100px; top:270px; width:300px; height:620px; border-radius:46px;">
+      <div style="padding:46px 20px 10px; font:700 34px/1 var(--display);">Library</div>
+      <div style="padding:6px 20px 14px;"><div class="seg"><b class="on">All</b><b>Recent</b><b>Shared</b></div></div>
+      <div class="wf-row"><i></i>Morning notes<span>›</span></div>
+      <div class="wf-row"><i></i>Design review<span>›</span></div>
+      <div class="wf-row"><i></i>Launch plan<span>›</span></div>
+      <div class="wf-row"><i></i>Q3 metrics<span>›</span></div>
+      <div class="btnp abs" style="left:20px; right:20px; bottom:104px; height:56px;">New note</div>
+      <div class="abs glass" style="left:14px; right:14px; bottom:16px; height:70px; border-radius:35px; display:flex; justify-content:space-around; align-items:center; font:600 15px/1 var(--text); color:var(--silver);"><span style="color:var(--blue2)">● Library</span><span>○ Search</span><span>○ Profile</span></div>
+    </div>
+    <div class="abs device" id="wfPad" style="left:1440px; top:380px; width:420px; height:400px; border-radius:30px; display:flex;">
+      <div style="width:130px; background:rgba(255,255,255,.04); border-right:1px solid rgba(255,255,255,.07); padding:26px 12px; font:500 15px/2.1 var(--text); color:var(--silver);">
+        <div style="color:var(--blue2)">● Library</div><div>○ Search</div><div>○ Shared</div><div>○ Profile</div></div>
+      <div style="flex:1;"><div style="padding:26px 18px 12px; font:700 26px/1 var(--display);">Library</div>
+        <div class="wf-row" style="height:46px; font-size:16px"><i style="width:24px;height:24px"></i>Morning notes</div>
+        <div class="wf-row" style="height:46px; font-size:16px"><i style="width:24px;height:24px"></i>Design review</div>
+        <div class="wf-row" style="height:46px; font-size:16px"><i style="width:24px;height:24px"></i>Launch plan</div></div>
+    </div>
+    <div class="abs small" id="wfL1" style="left:1100px; top:910px; width:300px; text-align:center;">Compact · tab bar</div>
+    <div class="abs small" id="wfL2" style="left:1440px; top:800px; width:420px; text-align:center;">Regular · sidebar</div>
+    <div class="caption" id="c3">Hierarchy · tokens · components · states · light and dark</div>
+  </section>
+
+  <!-- 4 LIQUID GLASS -->
+  <section class="scene" id="s4">
+    <div class="eyebrow"><b>04</b>Liquid Glass</div>
+    <div class="heading">Glass where it belongs.</div>
+    <div class="abs glass" id="win">
+      <div id="winbar"><i></i><i></i><i></i><span class="url">examples/demo/dashboard.html</span></div>
+      <iframe id="dash" src="/examples/demo/dashboard.html" width="1440" height="792" style="transform-origin:0 0; transform:scale(.9152);"></iframe>
+    </div>
+    <div class="abs callout g" id="co1">Glass · floating toolbar</div>
+    <div class="abs callout o" id="co2">Opaque · data tiles</div>
+    <div class="abs" id="layers" style="left:0; top:0; width:1920px; height:1080px; perspective:2200px;">
+      <div class="abs plane solid" id="plC" style="left:470px; top:240px;">
+        <div style="position:absolute; left:60px; top:90px; right:60px; display:grid; grid-template-columns:repeat(4,1fr); gap:22px;">
+          <div class="solid" style="height:120px; background:#151c2e;"></div><div class="solid" style="height:120px; background:#151c2e;"></div><div class="solid" style="height:120px; background:#151c2e;"></div><div class="solid" style="height:120px; background:#151c2e;"></div>
+          <div class="solid" style="height:220px; grid-column:span 3; background:linear-gradient(180deg,#1b3a7a,#151c2e);"></div><div class="solid" style="height:220px; background:#151c2e;"></div></div>
+        <div style="position:absolute; left:60px; bottom:34px; font:600 22px/1 var(--text); letter-spacing:.16em; color:var(--silver);">CONTENT LAYER · OPAQUE · CARRIES MEANING</div>
+      </div>
+      <div class="abs plane" id="plF" style="left:470px; top:240px; border:2px dashed rgba(124,196,255,.35);">
+        <div class="glass" style="position:absolute; left:40px; right:40px; top:22px; height:58px; border-radius:20px;"></div>
+        <div class="glass" style="position:absolute; left:330px; right:330px; bottom:24px; height:62px; border-radius:31px;"></div>
+        <div style="position:absolute; left:60px; top:110px; font:600 22px/1 var(--text); letter-spacing:.16em; color:var(--blue2);">FUNCTIONAL LAYER · LIQUID GLASS</div>
+      </div>
+    </div>
+    <div class="caption" id="c4">Variants, fallbacks and contrast checked over the busiest content.</div>
+  </section>
+
+  <!-- 5 MOTION -->
+  <section class="scene" id="s5">
+    <div class="eyebrow"><b>05</b>Motion engine</div>
+    <div class="heading">Motion with a job.</div>
+    <div class="abs" id="phone"><div id="screen">
+      <div style="padding:70px 30px 0; font:700 40px/1 var(--display);">Today</div>
+      <div style="margin:26px 24px; height:250px; border-radius:24px; background:linear-gradient(140deg,#1f5dff,#0b2a6b); opacity:.85;"></div>
+      <div class="wf-row" style="margin:0 8px">Morning run<span>5.2 km</span></div>
+      <div class="wf-row" style="margin:0 8px">Strength<span>42 min</span></div>
+      <div class="wf-row" style="margin:0 8px">Recovery<span>Good</span></div>
+      <div class="glass" id="sheet"><div id="grab"></div>
+        <div style="font:700 30px/1 var(--display);">Route details</div>
+        <div class="small" style="margin-top:12px;">5.2 km · 26:41 · 5:08 /km</div>
+        <div style="margin-top:26px; height:200px; border-radius:20px; background:linear-gradient(160deg,#16305f,#0d1426);"></div>
+        <div class="btnp" id="startBtn" style="margin-top:24px; height:64px; font-size:24px;">Start again</div>
+      </div>
+      <div id="finger"></div>
+    </div></div>
+    <div class="abs glass" id="graph" style="left:800px; top:270px; width:960px; height:400px; padding:34px 40px;">
+      <div class="cardlabel" style="margin-bottom:8px">SHEET POSITION AFTER RELEASE</div>
+      <div class="mono" style="font-size:22px; color:var(--silver);">spring.sheet · response 0.35 s · damping 0.85</div>
+      <svg width="880" height="250" viewBox="0 0 880 250" style="margin-top:14px; overflow:visible">
+        <line x1="0" y1="40" x2="880" y2="40" stroke="rgba(124,196,255,.35)" stroke-dasharray="6 8"/>
+        <text x="880" y="30" text-anchor="end" fill="#7cc4ff" font-size="18" font-family="Segoe UI">expanded snap point</text>
+        <line x1="0" y1="230" x2="880" y2="230" stroke="rgba(255,255,255,.12)"/>
+        <path id="curve" fill="none" stroke="#3d8bff" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="abs" id="buls" style="left:800px; top:720px; display:grid; grid-template-columns:1fr 1fr; gap:22px 60px; width:1000px;">
+      <div class="bul">Tracks the finger 1:1</div><div class="bul">Momentum picks the snap</div>
+      <div class="bul">Interruptible, never locks</div><div class="bul">Reduce Motion → cross-fade</div>
+    </div>
+  </section>
+
+  <!-- 6 ENGINEERING -->
+  <section class="scene" id="s6">
+    <div class="eyebrow"><b>06</b>Engineering intelligence</div>
+    <div class="heading">Decisions become architecture and code.</div>
+    <svg class="abs" style="left:0; top:0" width="1920" height="1080"><path id="pipe" d="M 200 352 L 1720 352" stroke="#3d8bff" stroke-width="3" fill="none"/></svg>
+    <div class="abs" id="nodes" style="left:140px; top:306px; width:1640px; display:flex; justify-content:space-between;">
+      <div class="node glass"><em>01</em>Brief</div><div class="node glass"><em>02</em>Structure</div><div class="node glass"><em>06</em>Security plan</div><div class="node glass"><em>07</em>Code</div><div class="node glass"><em>08</em>Tests</div>
+    </div>
+    <div class="abs solid" id="code6" style="left:140px; top:470px; width:1010px; height:460px; padding:34px 40px; background:rgba(9,13,24,.92);">
+      <div class="cardlabel" style="margin-bottom:18px">SWIFTUI · FALLBACK-AWARE GLASS</div>
+      <pre class="code" id="code6pre"></pre>
+    </div>
+    <div class="abs" id="arch" style="left:1210px; top:470px; width:580px; height:460px;">
+      <div class="abs arch glass" id="a1" style="left:185px; top:0;">Client<small>SwiftUI · Next.js · Flutter</small></div>
+      <div class="abs arch glass" id="a2" style="left:185px; top:170px;">API<small>auth · validate · authorize</small></div>
+      <div class="abs arch glass" id="a3" style="left:185px; top:340px;">Database<small>rules · RLS · least privilege</small></div>
+      <svg class="abs" width="580" height="460" style="left:0;top:0; overflow:visible"><path id="ar1" d="M290 122 L290 168" stroke="#7cc4ff" stroke-width="3"/><path id="ar2" d="M290 292 L290 338" stroke="#7cc4ff" stroke-width="3"/></svg>
+    </div>
+    <div class="caption" id="c6" style="font-size:27px">SwiftUI · UIKit · web · PWA · React · Next.js · Vue · React Native · Flutter</div>
+  </section>
+
+  <!-- 7 SECURITY -->
+  <section class="scene" id="s7">
+    <div class="eyebrow"><b>07</b>Cybersecurity</div>
+    <div class="heading">“Audit my application security.”</div>
+    <div class="abs" id="steps" style="left:140px; top:262px; display:flex; gap:14px;"></div>
+    <div class="abs solid" id="rules" style="left:140px; top:360px; width:830px; height:560px; padding:28px 10px; background:rgba(9,13,24,.94); font:400 20px/1.8 var(--mono);">
+      <div class="cardlabel" style="margin:0 22px 16px">FIRESTORE.RULES</div><div id="rulesBody"></div>
+    </div>
+    <div class="abs glass" id="finding" style="left:1010px; top:360px; width:780px; height:400px; padding:34px 38px;">
+      <span class="badge" style="background:rgba(255,90,95,.18); color:var(--red)">CRITICAL</span>
+      <div style="font:600 32px/1.25 var(--display); margin-top:20px;">Catch-all rule opens the entire database</div>
+      <div class="frow"><b>Component</b>firestore.rules:16</div>
+      <div class="frow"><b>Category</b>A01:2025 Broken Access Control</div>
+      <div class="frow"><b>Impact</b>Anyone with the public config, signed in or not, can read and write every document</div>
+      <div class="frow"><b>Confidence</b>Confirmed · emulator test</div>
+    </div>
+    <div class="abs glass" id="tests" style="left:1010px; top:790px; width:780px; height:130px; padding:26px 38px;">
+      <div style="display:flex; justify-content:space-between; font:500 24px/1 var(--text); color:var(--silver);"><span>Emulator rules tests</span><span id="tcount" class="mono" style="font-size:28px">9 / 25</span></div>
+      <div style="margin-top:22px; height:12px; border-radius:6px; background:rgba(255,255,255,.1); overflow:hidden;"><div id="tbar" style="height:100%; border-radius:6px;"></div></div>
+    </div>
+    <div class="abs chip" id="info" style="left:1010px; top:950px;">Firebase apiKey → INFORMATIONAL · public identifier, not a leak</div>
+    <div class="abs small" id="src7" style="left:140px; top:950px; width:840px;">From a recorded run of the skill on an intentionally vulnerable Firebase app.</div>
+  </section>
+
+  <!-- 8 THREE ENGINES -->
+  <section class="scene" id="s8">
+    <div class="eyebrow"><b>08</b>Three quality engines</div>
+    <div class="heading">Scored separately. Never averaged.</div>
+    <div class="abs glass engine" id="e1" style="left:140px; top:290px;">
+      <h4>DESIGN QUALITY</h4>
+      <div class="ring"><svg viewBox="0 0 230 230"><circle cx="115" cy="115" r="100" stroke="rgba(255,255,255,.1)" stroke-width="16" fill="none"/><circle id="r1" cx="115" cy="115" r="100" stroke="#3d8bff" stroke-width="16" fill="none" stroke-linecap="round" stroke-dasharray="628.3" stroke-dashoffset="628.3"/></svg><div class="lbl" id="r1l">0</div></div>
+      <div class="sub">/100 · partly estimated<br>dashboard demo</div>
+    </div>
+    <div class="abs glass engine" id="e2" style="left:710px; top:290px;">
+      <h4>ENGINEERING QUALITY</h4>
+      <div class="ring"><svg viewBox="0 0 230 230"><circle cx="115" cy="115" r="100" stroke="rgba(255,255,255,.22)" stroke-width="16" fill="none" stroke-dasharray="4 14"/></svg><div class="lbl" style="font-size:40px; color:var(--dim)">—</div></div>
+      <div class="sub" style="color:var(--silver)">Not assessed in that run</div><div class="sub">An unchecked area is never<br>given a guessed number</div>
+    </div>
+    <div class="abs glass engine" id="e3" style="left:1280px; top:290px;">
+      <h4>SECURITY QUALITY</h4>
+      <div class="ring"><svg viewBox="0 0 230 230"><circle id="r3" cx="115" cy="115" r="100" stroke="#ff5a5f" stroke-width="16" fill="none"/></svg><div class="lbl" id="r3l" style="font-size:52px; color:var(--red)">FAIL</div></div>
+      <div class="sub" id="r3s" style="color:var(--silver)">1 CRITICAL open</div><div class="sub" id="r3t">Firebase test app</div>
+    </div>
+    <div class="caption" id="c8">A great design score never hides a security hole.</div>
+  </section>
+
+  <!-- 9 BEFORE / AFTER -->
+  <section class="scene" id="s9">
+    <div class="eyebrow"><b>09</b>Before and after</div>
+    <div class="heading">Same dashboard. Different decisions.</div>
+    <div class="abs" id="ba">
+      <iframe id="before" src="/examples/demo/dashboard.html" width="1440" height="730" style="position:absolute; left:0; top:0; transform-origin:0 0; transform:scale(1.0417);"></iframe>
+      <iframe id="after" src="/examples/demo/dashboard.html" width="1440" height="730" style="position:absolute; left:0; top:0; transform-origin:0 0; transform:scale(1.0417);"></iframe>
+      <div id="baHandle"><i></i></div>
+    </div>
+    <div class="abs callout o" id="lb" style="left:240px; top:930px; z-index:5;">BEFORE · glass on every surface</div>
+    <div class="abs callout g" id="la" style="right:240px; top:930px; z-index:5;">AFTER · glass only on the functional layer</div>
+    <div class="abs small" id="src9" style="left:210px; top:1024px; color:var(--silver);">“Before” is the real demo with CSS that recreates the anti-pattern from the skill’s calibration table.</div>
+  </section>
+
+  <!-- 10 CLOSING -->
+  <section class="scene" id="s10">
+    <div id="tag"><span>DESIGN.</span><span>BUILD.</span><span>ANIMATE.</span><span>SECURE.</span></div>
+    <div id="logo10"><div class="fluid"></div><div class="gl"></div></div>
+    <div id="name">APPLE FLUID DESIGN</div>
+    <div id="avail">AVAILABLE ON GITHUB</div>
+    <div id="gh" class="glass">github.com/christianaboujaoudeh/apple-fluid-design</div>
+    <div id="indep" class="small">Independent open-source project · not affiliated with Apple Inc.</div>
+  </section>
+
+  <!-- THUMBNAIL (only with ?thumb) -->
+  <section class="scene" id="thumb">
+    <div class="abs" style="left:120px; top:300px; width:780px;">
+      <div style="width:130px; height:130px; border-radius:38px; overflow:hidden; position:relative; box-shadow:0 0 90px rgba(61,139,255,.55);"><div style="position:absolute; inset:-40%; background:conic-gradient(from 40deg, #1d5bff, #7cc4ff, #e8edf5, #3d8bff, #0b2a6b, #1d5bff);"></div><div style="position:absolute; inset:0; border-radius:38px; background:linear-gradient(170deg, rgba(255,255,255,.55), rgba(255,255,255,0) 60%); border:1.5px solid rgba(255,255,255,.45);"></div></div>
+      <div style="font:600 76px/1.05 var(--display); letter-spacing:.06em; margin-top:46px;">APPLE FLUID<br>DESIGN</div>
+      <div style="font:300 34px/1.3 var(--display); color:var(--silver); margin-top:26px;">Design · Build · Animate · Secure</div>
+      <div style="margin-top:50px; display:inline-flex; align-items:center; gap:20px; padding:20px 34px 20px 22px; border-radius:99px;" class="glass">
+        <span style="width:58px; height:58px; border-radius:50%; background:var(--blue); display:grid; place-items:center;"><span style="width:0; height:0; border-left:20px solid white; border-top:13px solid transparent; border-bottom:13px solid transparent; margin-left:6px;"></span></span>
+        <span style="font:600 30px/1 var(--text);">Watch the 86-second tour</span></div>
+    </div>
+    <div class="abs glass" style="left:960px; top:200px; width:860px; height:680px; border-radius:26px; overflow:hidden; transform:perspective(2000px) rotateY(-12deg); transform-origin:left center;">
+      <div style="height:44px; display:flex; align-items:center; gap:9px; padding:0 18px; background:rgba(255,255,255,.06);"><i style="width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.22)"></i><i style="width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.22)"></i><i style="width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.22)"></i></div>
+      <iframe id="tdash" src="/examples/demo/dashboard.html" width="1300" height="960" style="transform-origin:0 0; transform:scale(.6615);"></iframe>
+    </div>
+  </section>
+
+  <div id="vignette"></div>
+  <div id="fade"></div>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eOut = (x) => 1 - Math.pow(1 - x, 3);
+const eIn = (x) => x * x * x;
+const eIO = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const lerp = (a, b, x) => a + (b - a) * x;
+
+// Damped spring from 0 to 1 (or from x0 with velocity v0 toward 0), response in s, damping ratio z.
+function springRaw(t, response, z, x0 = 1, v0 = 0) {
+  if (t <= 0) return x0;
+  const w = 2 * Math.PI / response;
+  if (z >= 1) { return (x0 + (v0 + w * x0) * t) * Math.exp(-w * t); }
+  const wd = w * Math.sqrt(1 - z * z);
+  return Math.exp(-z * w * t) * (x0 * Math.cos(wd * t) + ((v0 + z * w * x0) / wd) * Math.sin(wd * t));
+}
+const spring = (t, start, response = .5, z = .8) => (t < start ? 0 : 1 - springRaw(t - start, response, z));
+
+const SCENES = [
+  ['s1', 0, 7], ['s2', 7, 16], ['s3', 16, 25], ['s4', 25, 35], ['s5', 35, 44],
+  ['s6', 44, 52], ['s7', 52, 63], ['s8', 63, 71], ['s9', 71, 79], ['s10', 79, 86],
+];
+const DURATION = 86;
+
+function show(el, a, extra = '') {
+  el.style.opacity = a;
+  el.style.display = a <= 0.001 ? 'none' : 'block';
+  if (extra) el.style.transform = extra;
+}
+function rise(el, t, start, dist = 40, resp = .55, z = .82) {
+  const s = spring(t, start, resp, z);
+  el.style.opacity = clamp((t - start) / .35);
+  el.style.transform = `translateY(${(1 - s) * dist}px)`;
+  return s;
+}
+
+// ---------- static content ----------
+$('#title').innerHTML = [...'APPLE FLUID DESIGN'].map((c) => `<span>${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+
+const BRIEF = [
+  ['Product      ', 'Store analytics dashboard'],
+  ['Platform     ', 'Plain HTML · CSS · JS'],
+  ['Primary tasks', 'Spot trends · compare channels'],
+  ['Complexity   ', 'High — data-dense'],
+  ['Signature    ', 'None — utility first'],
+  ['Design mode  ', 'B Premium summary · A tables', true],
+];
+const SPEC = [
+  ['Large Title', 34, 41, 600, 'Library'], ['Title 1', 28, 34, 600, 'Weekly summary'],
+  ['Headline', 17, 22, 600, 'Morning run · 5.2 km'], ['Body', 17, 22, 400, 'Content leads. Chrome recedes.'],
+  ['Footnote', 13, 18, 400, 'Updated 2 minutes ago'], ['Caption 1', 12, 16, 400, 'SMALL LABEL'],
+];
+$('#spec').innerHTML = SPEC.map(([n, s, l, w, sample]) =>
+  `<div class="trow"><span style="font:${w} ${s * 2}px/${l * 2}px var(--display); color:var(--white)">${sample}</span><span class="meta">${n} ${s}/${l}</span></div>`).join('');
+
+$('#code6pre').innerHTML =
+`<span class="cm">// Fallback-aware modifier for custom floating controls</span>
+<span class="kw">extension</span> <span class="ty">View</span> {
+    <span class="kw">@ViewBuilder func</span> <span class="fn">floatingGlass</span>&lt;S: <span class="ty">Shape</span>&gt;(in shape: S) -&gt; <span class="kw">some</span> <span class="ty">View</span> {
+        <span class="kw">if #available</span>(iOS 26, macOS 26, *) {
+            <span class="kw">self</span>.<span class="fn">glassEffect</span>(.regular.<span class="fn">interactive</span>(), in: shape)
+        } <span class="kw">else</span> {
+            <span class="kw">self</span>.<span class="fn">background</span>(.regularMaterial, in: shape)
+        }
+    }
+}`;
+const CODE6_LINES = $('#code6pre').innerHTML.split('\n');
+
+const RULES = [
+  [11, `<span class="kw">match</span> /admin/{doc} {`],
+  [12, `  <span class="kw">allow</span> read, write: <span class="kw">if</span> get(…users/$(uid)).data.role == <span class="st">'admin'</span>;`],
+  [13, `}`],
+  [14, `<span class="cm">// TODO tighten before launch</span>`],
+  [15, `<span class="kw">match</span> /{document=**} {`],
+  [16, `  <span class="kw">allow</span> read, write: <span class="kw">if</span> request.time &lt; timestamp.date(<span class="st">2030</span>, 1, 1);`],
+  [17, `}`],
+];
+const FIX = [
+  ['-', `<span class="kw">match</span> /{document=**} {`],
+  ['-', `  <span class="kw">allow</span> read, write: <span class="kw">if</span> request.time &lt; timestamp.date(2030, 1, 1);`],
+  ['-', `}`],
+  ['+', `<span class="kw">match</span> /users/{uid} {`],
+  ['+', `  <span class="kw">allow</span> read: <span class="kw">if</span> isOwner(uid) || isAdmin();   <span class="cm">// custom claim</span>`],
+  ['+', `  <span class="kw">allow</span> update: <span class="kw">if</span> isOwner(uid) &amp;&amp; request.resource.data`],
+  ['+', `    .diff(resource.data).affectedKeys().hasOnly([<span class="st">'name'</span>]);`],
+  ['+', `}`],
+];
+const STEPS = ['Architecture', 'Authentication', 'Authorization', 'Database rules', 'APIs', 'Secrets', 'Dependencies', 'Deployment'];
+$('#steps').innerHTML = STEPS.map((s) => `<span class="chip">${s}</span>`).join('');
+
+// sheet physics for scene 5 (screen coordinates inside the phone)
+const SHEET_REST = 590, SHEET_EXP = 150, DRAG_END = 430;
+const T_GRAB = 36.1, T_REL = 37.5, V0 = -1100; // px/s at release (upward)
+const RESP = .35, DAMP = .85;
+function sheetY(t) {
+  if (t < T_GRAB + .25) return SHEET_REST;
+  if (t < T_REL) return lerp(SHEET_REST, DRAG_END, eIO(prog(t, T_GRAB + .25, T_REL)));
+  if (t < 42.4) {
+    const x0 = DRAG_END - SHEET_EXP; // displacement from target
+    return SHEET_EXP + springRaw(t - T_REL, RESP, DAMP, x0, V0);
+  }
+  return lerp(SHEET_EXP, SHEET_REST, spring(t, 42.4, .4, 1));
+}
+// precompute curve path for the graph (sheet position after release)
+(function () {
+  let d = '';
+  for (let i = 0; i <= 200; i++) {
+    const tt = i / 200 * 1.6;
+    const y = SHEET_EXP + springRaw(tt, RESP, DAMP, DRAG_END - SHEET_EXP, V0);
+    const gy = 40 + (y - SHEET_EXP) / (DRAG_END - SHEET_EXP) * 190; // 40 = snap line, 230 = release point
+    d += (i ? ' L ' : 'M ') + (i / 200 * 880).toFixed(1) + ' ' + gy.toFixed(1);
+  }
+  $('#curve').setAttribute('d', d);
+})();
+const CURVE_LEN = (() => { const p = $('#curve'); return p.getTotalLength(); })();
+$('#curve').style.strokeDasharray = CURVE_LEN;
+
+// before/after: recreate the anti-pattern on the left frame
+function styleBefore() {
+  const doc = $('#before').contentDocument;
+  if (!doc || doc.getElementById('antipattern')) return;
+  const st = doc.createElement('style'); st.id = 'antipattern';
+  st.textContent = `
+    body { background: radial-gradient(circle at 15% 20%, #ff4fd8 0, transparent 40%), radial-gradient(circle at 80% 30%, #3d8bff 0, transparent 45%), radial-gradient(circle at 50% 90%, #ffb340 0, transparent 45%), #1a1033 !important; }
+    .tile, .sidebar, .app, main { background: rgba(255,255,255,.12) !important; -webkit-backdrop-filter: blur(22px) saturate(180%) !important; backdrop-filter: blur(22px) saturate(180%) !important; border: 1px solid rgba(255,255,255,.28) !important; }
+    .tile { border-radius: 26px !important; box-shadow: 0 10px 40px rgba(0,0,0,.25) !important; }`;
+  doc.head.appendChild(st);
+}
+function freezeFrames() {
+  for (const id of ['dash', 'before', 'after', 'tdash']) {
+    const doc = $('#' + id).contentDocument;
+    if (doc && !doc.getElementById('freeze')) {
+      const st = doc.createElement('style'); st.id = 'freeze';
+      st.textContent = '*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important} html{scrollbar-width:none} ::-webkit-scrollbar{display:none}';
+      doc.head.appendChild(st);
+    }
+  }
+  styleBefore();
+}
+
+// ---------- the frame ----------
+function render(t) {
+  // background drift
+  $('#g1').style.transform = `translate(${-200 + Math.sin(t * .13) * 220}px, ${-260 + Math.cos(t * .11) * 120}px)`;
+  $('#g2').style.transform = `translate(${1250 + Math.cos(t * .09) * 200}px, ${520 + Math.sin(t * .12) * 140}px)`;
+  $('#g3').style.transform = `translate(${700 + Math.sin(t * .07) * 300}px, ${200 + Math.cos(t * .1) * 200}px)`;
+  $('#grid').style.transform = `translate(${(t * 6) % 80}px, ${(t * 3) % 80}px)`;
+
+  for (const [id, a, b] of SCENES) {
+    const inA = eOut(prog(t, a, a + .9)), outA = 1 - eIn(prog(t, b - .7, b));
+    const alpha = a === 0 ? outA : Math.min(inA, outA);
+    const el = $('#' + id);
+    const sc = 0.985 + 0.015 * inA - 0.02 * (1 - outA);
+    show(el, alpha, `scale(${sc})`);
+  }
+  $('#fade').style.opacity = eIn(prog(t, 85.3, 86));
+
+  // 1 ---------------------------------------------------------------
+  if (t < 7.2) {
+    const s = spring(t, .3, .7, .62);
+    $('#logo').style.transform = `scale(${.55 + .45 * s}) translateY(${(1 - s) * 30}px)`;
+    $('#logo').style.opacity = clamp(t / .5);
+    $('#logo .fluid').style.transform = `rotate(${t * 28}deg)`;
+    [...$('#title').children].forEach((c, i) => rise(c, t, 1.3 + i * .045, 50, .6, .8));
+    rise($('#subtitle'), t, 3.0, 30);
+  }
+  // 2 ---------------------------------------------------------------
+  if (t > 6.5 && t < 16.2) {
+    for (const sel of ['#s2 .eyebrow', '#s2 .heading']) rise($(sel), t, 7.3, 30);
+    rise($('#brief'), t, 7.8, 60);
+    let budget = Math.max(0, (t - 8.2) * 75);
+    $('#briefLines').innerHTML = BRIEF.map(([k, v, hl]) => {
+      const full = k + '  ' + v;
+      const n = Math.min(full.length, budget); budget -= full.length + 6;
+      if (n <= 0) return '';
+      const shown = full.slice(0, n);
+      const kk = shown.slice(0, k.length + 2), vv = shown.slice(k.length + 2);
+      return `<span class="k">${kk}</span><span class="${hl ? 'hl' : 'v'}">${vv}</span>`;
+    }).join('\n');
+    const pos = { mA: [1040, 270], mB: [1430, 270], mC: [1040, 568], mD: [1430, 568] };
+    const sel = spring(t, 12.6, .45, .8);
+    Object.entries(pos).forEach(([id, [x, y]], i) => {
+      const el = $('#' + id), s = spring(t, 9.0 + i * .18, .55, .8);
+      const chosen = id === 'mB' ? 1 : id === 'mA' ? .6 : 0;
+      const dim = 1 - (1 - chosen) * .62 * sel;
+      el.style.left = x + 'px'; el.style.top = y + 'px';
+      el.style.opacity = clamp((t - 9.0 - i * .18) / .35) * dim;
+      el.style.transform = `translateY(${(1 - s) * 50}px) scale(${1 + (id === 'mB' ? .04 : 0) * sel})`;
+      el.style.borderColor = id === 'mB' ? `rgba(61,139,255,${.15 + .85 * sel})` : id === 'mA' ? `rgba(124,196,255,${.15 + .4 * sel})` : '';
+      el.style.boxShadow = id === 'mB' ? `inset 0 1px 0 rgba(255,255,255,.22), 0 0 ${70 * sel}px rgba(61,139,255,${.55 * sel})` : '';
+    });
+    $('#tA').style.opacity = sel; $('#tB').style.opacity = sel;
+    rise($('#c2'), t, 13.6, 20);
+  }
+  // 3 ---------------------------------------------------------------
+  if (t > 15.5 && t < 25.2) {
+    for (const sel of ['#s3 .eyebrow', '#s3 .heading']) rise($(sel), t, 16.3, 30);
+    [...$('#spec').children].forEach((r, i) => rise(r, t, 17.0 + i * .28, 40));
+    rise($('#wfPhone'), t, 18.6, 90, .6, .78);
+    rise($('#wfPad'), t, 19.1, 90, .6, .78);
+    rise($('#wfL1'), t, 19.6, 20); rise($('#wfL2'), t, 19.9, 20);
+    rise($('#c3'), t, 21.0, 20);
+  }
+  // 4 ---------------------------------------------------------------
+  if (t > 24.5 && t < 35.2) {
+    for (const sel of ['#s4 .eyebrow', '#s4 .heading']) rise($(sel), t, 25.3, 30);
+    const winOut = eIO(prog(t, 30.2, 31.2));
+    const ws = spring(t, 25.6, .6, .85);
+    $('#win').style.opacity = clamp((t - 25.6) / .4) * (1 - winOut);
+    $('#win').style.transform = `translateY(${(1 - ws) * 80 + winOut * -40}px) scale(${1 - winOut * .06})`;
+    $('#win').style.display = winOut >= 1 ? 'none' : 'block';
+    const dash = $('#dash').contentWindow;
+    if (dash) dash.scrollTo(0, eIO(prog(t, 26.6, 30.0)) * 330);
+    const c1 = rise($('#co1'), t, 27.0, 20), c2 = rise($('#co2'), t, 27.5, 20);
+    $('#co1').style.left = '1250px'; $('#co1').style.top = '170px';
+    $('#co2').style.left = '1240px'; $('#co2').style.top = '600px';
+    $('#co1').style.opacity *= (1 - winOut); $('#co2').style.opacity *= (1 - winOut);
+    // layer diagram
+    const L = spring(t, 30.9, .9, .9);
+    $('#layers').style.opacity = clamp((t - 30.8) / .5);
+    $('#layers').style.display = t > 30.8 ? 'block' : 'none';
+    const sep = spring(t, 31.6, .9, .82);
+    const base = `rotateX(${lerp(0, 58, L)}deg) rotateZ(${lerp(0, -32, L)}deg)`;
+    $('#plC').style.transform = `${base} translateZ(${-sep * 70}px)`;
+    $('#plF').style.transform = `${base} translateZ(${sep * 150}px)`;
+    rise($('#c4'), t, 32.4, 20);
+  }
+  // 5 ---------------------------------------------------------------
+  if (t > 34.5 && t < 44.2) {
+    for (const sel of ['#s5 .eyebrow', '#s5 .heading']) rise($(sel), t, 35.3, 30);
+    rise($('#phone'), t, 35.4, 80, .6, .85);
+    rise($('#graph'), t, 35.7, 60);
+    const y = sheetY(t);
+    $('#sheet').style.top = y + 'px';
+    const fShow = clamp((t - T_GRAB) / .2) * (1 - clamp((t - T_REL - .05) / .25));
+    const fScale = t < T_GRAB + .25 ? 1.25 - .25 * prog(t, T_GRAB, T_GRAB + .25) : t > T_REL ? 1 + .3 * prog(t, T_REL, T_REL + .25) : 1;
+    $('#finger').style.opacity = fShow;
+    $('#finger').style.left = (191 - 37) + 'px';
+    $('#finger').style.top = (y + 6 - 37) + 'px';
+    $('#finger').style.transform = `scale(${fScale})`;
+    // button press 40.9 → release 41.2
+    let bs = 1;
+    if (t >= 40.9 && t < 41.2) bs = 1 - .05 * spring(t, 40.9, .12, 1);
+    else if (t >= 41.2) bs = .95 + .05 * spring(t, 41.2, .25, 1);
+    $('#startBtn').style.transform = `scale(${bs})`;
+    $('#startBtn').style.filter = t >= 40.9 && t < 41.35 ? 'brightness(1.25)' : 'none';
+    const drawn = prog(t, T_REL, T_REL + 1.6);
+    $('#curve').style.strokeDashoffset = CURVE_LEN * (1 - drawn);
+    [...$('#buls').children].forEach((b, i) => rise(b, t, 38.6 + i * .45, 24));
+  }
+  // 6 ---------------------------------------------------------------
+  if (t > 43.5 && t < 52.2) {
+    for (const sel of ['#s6 .eyebrow', '#s6 .heading']) rise($(sel), t, 44.3, 30);
+    const pipe = $('#pipe'), pl = 1520;
+    pipe.style.strokeDasharray = pl; pipe.style.strokeDashoffset = pl * (1 - eIO(prog(t, 44.8, 47.2)));
+    [...$('#nodes').children].forEach((n, i) => {
+      rise(n, t, 44.8 + i * .5, 30);
+      const lit = clamp((t - 45.0 - i * .5) / .3);
+      n.style.borderColor = `rgba(61,139,255,${.14 + .7 * lit})`;
+    });
+    rise($('#code6'), t, 46.4, 50);
+    const lines = Math.floor(clamp((t - 46.9) / 2.2) * CODE6_LINES.length + .0001);
+    $('#code6pre').innerHTML = CODE6_LINES.slice(0, lines).join('\n');
+    ['#a1', '#a2', '#a3'].forEach((s, i) => rise($(s), t, 47.6 + i * .45, 30));
+    ['#ar1', '#ar2'].forEach((s, i) => { const el = $(s); el.style.strokeDasharray = 46; el.style.strokeDashoffset = 46 * (1 - prog(t, 48.0 + i * .45, 48.4 + i * .45)); });
+    rise($('#c6'), t, 49.2, 20);
+  }
+  // 7 ---------------------------------------------------------------
+  if (t > 51.5 && t < 63.2) {
+    for (const sel of ['#s7 .eyebrow', '#s7 .heading']) rise($(sel), t, 52.3, 30);
+    [...$('#steps').children].forEach((c, i) => {
+      rise(c, t, 52.6 + i * .12, 16);
+      c.classList.toggle('on', t > 53.3 + i * .32);
+    });
+    rise($('#rules'), t, 52.9, 50);
+    const flagged = t > 54.2, fixed = t > 57.6;
+    const html = fixed
+      ? FIX.map(([m, l], i) => {
+          const a = clamp((t - 57.6 - i * .12) / .25);
+          const bg = m === '-' ? 'rgba(255,90,95,.14)' : 'rgba(61,220,151,.12)';
+          const col = m === '-' ? 'var(--red)' : 'var(--green)';
+          return `<div class="ln" style="opacity:${a}; background:${bg}"><span class="n" style="color:${col}">${m}</span><span ${m === '-' ? 'style="text-decoration:line-through; text-decoration-color:rgba(255,90,95,.6)"' : ''}>${l}</span></div>`;
+        }).join('')
+      : RULES.map(([n, l]) => {
+          const hot = flagged && (n === 15 || n === 16);
+          const pulse = hot ? .18 + .1 * Math.sin((t - 54.2) * 6) : 0;
+          return `<div class="ln" style="background:rgba(255,90,95,${pulse}); ${hot ? 'box-shadow: inset 4px 0 0 var(--red);' : ''}"><span class="n">${n}</span><span>${l}</span></div>`;
+        }).join('');
+    $('#rulesBody').innerHTML = html;
+    rise($('#finding'), t, 54.7, 60, .55, .8);
+    rise($('#tests'), t, 58.3, 40);
+    const tp = eIO(prog(t, 58.9, 60.6));
+    const n = Math.round(lerp(9, 25, tp));
+    $('#tcount').textContent = `${n} / 25`;
+    $('#tbar').style.width = (n / 25 * 100) + '%';
+    $('#tbar').style.background = n === 25 ? 'var(--green)' : 'var(--amber)';
+    $('#tcount').style.color = n === 25 ? 'var(--green)' : 'var(--amber)';
+    rise($('#info'), t, 60.9, 20);
+    rise($('#src7'), t, 55.5, 10);
+  }
+  // 8 ---------------------------------------------------------------
+  if (t > 62.5 && t < 71.2) {
+    for (const sel of ['#s8 .eyebrow', '#s8 .heading']) rise($(sel), t, 63.3, 30);
+    ['#e1', '#e2', '#e3'].forEach((s, i) => rise($(s), t, 63.8 + i * .3, 70, .6, .8));
+    const d = eOut(prog(t, 64.6, 66.4));
+    $('#r1').style.strokeDashoffset = 628.3 * (1 - .89 * d);
+    $('#r1l').textContent = Math.round(89 * d);
+    const pass = spring(t, 67.6, .5, .8);
+    const passed = t > 67.6;
+    $('#r3').style.stroke = passed ? 'var(--green)' : 'var(--red)';
+    $('#r3l').textContent = passed ? 'PASS' : 'FAIL';
+    $('#r3l').style.color = passed ? 'var(--green)' : 'var(--red)';
+    $('#r3l').style.transform = `scale(${passed ? .8 + .2 * pass : 1})`;
+    $('#r3s').textContent = passed ? 'No open CRITICAL or HIGH' : '1 CRITICAL open';
+    $('#r3t').textContent = passed ? 'after fixes · inspected scope' : 'Firebase test app';
+    $('#e3').style.boxShadow = passed ? `inset 0 1px 0 rgba(255,255,255,.22), 0 0 ${60 * pass}px rgba(61,220,151,.35)` : `inset 0 1px 0 rgba(255,255,255,.22), 0 0 50px rgba(255,90,95,${.25 + .1 * Math.sin(t * 5)})`;
+    rise($('#c8'), t, 68.6, 20);
+  }
+  // 9 ---------------------------------------------------------------
+  if (t > 70.5 && t < 79.2) {
+    for (const sel of ['#s9 .eyebrow', '#s9 .heading']) rise($(sel), t, 71.3, 30);
+    rise($('#ba'), t, 71.6, 60);
+    // wipe: after revealed from the right; handle travels 100% → 50%, then sweeps to show each side
+    let w;
+    if (t < 73.0) w = 1;
+    else if (t < 74.6) w = lerp(1, .5, eIO(prog(t, 73.0, 74.6)));
+    else if (t < 76.0) w = .5;
+    else if (t < 76.9) w = lerp(.5, .14, eIO(prog(t, 76.0, 76.9)));
+    else w = lerp(.14, .5, eIO(prog(t, 77.3, 78.3)));
+    const px = w * 1500;
+    $('#after').style.clipPath = `inset(0 0 0 ${px / 1.0417}px)`;
+    $('#baHandle').style.left = px + 'px';
+    rise($('#lb'), t, 73.4, 16); rise($('#la'), t, 73.8, 16);
+    rise($('#src9'), t, 74.4, 10);
+  }
+  // 10 --------------------------------------------------------------
+  if (t > 78.5) {
+    [...$('#tag').children].forEach((c, i) => rise(c, t, 79.4 + i * .32, 50, .55, .75));
+    const ls = spring(t, 81.2, .6, .7);
+    $('#logo10').style.opacity = clamp((t - 81.2) / .3);
+    $('#logo10').style.transform = `scale(${.5 + .5 * ls})`;
+    $('#logo10 .fluid').style.transform = `rotate(${t * 28}deg)`;
+    rise($('#name'), t, 81.6, 30);
+    rise($('#avail'), t, 82.3, 20);
+    rise($('#gh'), t, 82.5, 30);
+    $('#gh').style.transform += ' translateX(-50%)';
+    rise($('#indep'), t, 83.2, 10);
+  }
+}
+
+function renderThumb() {
+  for (const [id] of SCENES) $('#' + id).style.display = 'none';
+  $('#thumb').style.display = 'block'; $('#thumb').style.opacity = 1;
+  render(12.5); // background state
+  for (const [id] of SCENES) $('#' + id).style.display = 'none';
+  const d = $('#tdash').contentWindow; if (d) d.scrollTo(0, 0);
+}
+
+window.render = render; window.renderThumb = renderThumb; window.freezeFrames = freezeFrames; window.DURATION = DURATION;
+window.ready = new Promise((res) => window.addEventListener('load', () => { freezeFrames(); res(true); }));
+
+const q = new URLSearchParams(location.search);
+window.addEventListener('load', () => {
+  if (q.has('thumb')) renderThumb();
+  else if (q.has('play')) { const t0 = performance.now(); const loop = () => { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); }; loop(); }
+  else render(parseFloat(q.get('t') || '0'));
+});
+</script>
+</body>
+</html>
