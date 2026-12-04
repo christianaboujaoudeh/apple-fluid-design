@@ -1,6 +1,6 @@
 # Workflow: Design Review
 
-Use for audits and critiques, and as Phases 8–10 of every build workflow.
+Use for design audits and critiques, and for the design side of Phases 9–10 of every build workflow. Security audits use `workflows/security-audit.md`.
 
 ## 1. Establish what you can verify
 

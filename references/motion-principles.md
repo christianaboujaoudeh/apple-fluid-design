@@ -101,7 +101,7 @@ Also avoid for everyone: full-screen moving backgrounds, slow large oscillations
 | C | + gesture-driven sheets/cards with momentum; one choreographed moment per flow; meaningful haptics |
 | D | + shared-element sequences, scroll storytelling, depth/parallax; mandatory static alternative |
 
-## Motion spec template (Phase 6 output)
+## Motion spec template (Phase 5 output)
 
 | Element | Trigger | Job | Curve / spring | Interruptible | Reduced-motion version | Haptic |
 | --- | --- | --- | --- | --- | --- | --- |

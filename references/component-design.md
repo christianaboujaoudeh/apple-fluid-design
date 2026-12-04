@@ -113,7 +113,7 @@ behavior without a library.
 - Same component, same behavior everywhere. If two things look alike they must act alike.
 - Build components from tokens only — no one-off hex values or magic numbers in component code.
 
-## Token sheet template (Phase 4 output)
+## Token sheet template (Phase 3 output)
 
 ```text
 Color:   background, surface, surface-elevated, label(3), separator, fill, accent, success, warning, danger — light/dark + contrast

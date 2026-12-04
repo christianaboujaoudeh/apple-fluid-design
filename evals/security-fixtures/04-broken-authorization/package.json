@@ -1,0 +1,9 @@
+{
+  "name": "teamboard-fixture",
+  "private": true,
+  "dependencies": {
+    "express": "^4.21.2",
+    "@prisma/client": "^6.5.0",
+    "express-session": "^1.18.1"
+  }
+}

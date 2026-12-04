@@ -37,6 +37,10 @@ Follow the stack's section in `references/platform-guidelines.md`. For PWAs appl
 of `references/responsive-design.md`: standalone back affordance, safe areas, offline state,
 install hint, no imitation system UI.
 
+Security does not port by copying: re-check secure storage, auth flow (system browser + PKCE on
+mobile), what ends up in the new bundle, and the target's specifics in
+`security/platform-security.md`.
+
 ## 6. Validate on the target
 Validate at the target's real sizes and inputs (touch, and pointer + keyboard). Run
 `checklists/design-quality.md`; platform consistency is judged against the **target**

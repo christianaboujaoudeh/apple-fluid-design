@@ -50,7 +50,7 @@ else:
 
 md_files = sorted(ROOT.rglob("*.md"))
 path_re = re.compile(
-    r"(?<![\w/.-])((?:references|workflows|checklists|examples|evals|docs)/[\w./-]+\.(?:md|html|json|py|jpg|png)"
+    r"(?<![\w/.-])((?:references|workflows|checklists|examples|evals|docs|security)/[\w./-]+\.(?:md|html|json|py|jpg|png)"
     r"|(?:SKILL|README|ATTRIBUTION|CHANGELOG|CONTRIBUTING)\.md|LICENSE)(?![\w-])"
 )
 mentioned = {}
@@ -66,7 +66,7 @@ for f in md_files:
     # bare sibling references inside references/ (e.g. `typography.md`)
     for m in re.finditer(r"`([a-z-]+\.md)`", body):
         sib = m.group(1)
-        if not any((ROOT / d / sib).exists() for d in ("references", "workflows", "checklists", "examples")):
+        if not any((ROOT / d / sib).exists() for d in ("references", "workflows", "checklists", "examples", "security")):
             errors.append(f"{f.relative_to(ROOT)}: unknown file `{sib}`")
 
 # Reachability: walk links starting from SKILL.md
@@ -80,10 +80,10 @@ while queue:
     body = (ROOT / cur).read_text(encoding="utf-8")
     queue += [m.group(1) for m in path_re.finditer(body)]
     for m in re.finditer(r"`([a-z-]+\.md)`", body):
-        for d in ("references", "workflows", "checklists", "examples"):
+        for d in ("references", "workflows", "checklists", "examples", "security"):
             if (ROOT / d / m.group(1)).exists():
                 queue.append(f"{d}/{m.group(1)}")
-for d in ("references", "workflows", "checklists", "examples"):
+for d in ("references", "workflows", "checklists", "examples", "security"):
     for f in sorted((ROOT / d).glob("*.md")):
         rel = f"{d}/{f.name}"
         if rel not in seen:
@@ -92,8 +92,15 @@ for d in ("references", "workflows", "checklists", "examples"):
 evals = ROOT / "evals" / "evals.json"
 if evals.exists():
     try:
-        n = len(json.loads(evals.read_text(encoding="utf-8"))["evals"])
-        print(f"evals.json: {n} scenarios")
+        scenarios = json.loads(evals.read_text(encoding="utf-8"))["evals"]
+        ids = [s["id"] for s in scenarios]
+        if len(ids) != len(set(ids)):
+            errors.append("evals/evals.json: duplicate scenario ids")
+        for s in scenarios:
+            fx = s.get("fixture")
+            if fx and not (ROOT / fx).is_dir():
+                errors.append(f"evals/evals.json: scenario {s['id']} fixture missing -> {fx}")
+        print(f"evals.json: {len(scenarios)} scenarios ({sum(1 for s in scenarios if s.get('fixture'))} with fixtures)")
     except Exception as e:  # noqa: BLE001
         errors.append(f"evals/evals.json: {e}")
 

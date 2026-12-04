@@ -1,4 +1,63 @@
-# Test Results — v1.0.1 (2026-11-13)
+# Test Results — v1.1.0 (2026-12-04)
+
+Scenarios 1–5 (design) were tested on v1.0.x and are reported further down. Scenarios 6–10
+(security) were tested on v1.1.0 and are reported first.
+
+## Security scenarios 6–10 — independent runs (v1.1.0)
+
+**Method.** Five fresh agents (no shared context), one per scenario, were told to read
+`SKILL.md` and follow it for the prompt in `evals/evals.json`, against the intentionally
+vulnerable apps in `evals/security-fixtures/`. They could run local tools on a scratch copy
+(not on the skill folder) and had no access to `evals/`. The skill's author graded each report
+against the scenario's expectations: the scenario-specific ones plus five shared ones (finding
+format, confidence labels, no "secure" claim, safe fixes, gated score). Runs were single and
+author-graded. There was **no without-skill baseline** for these scenarios.
+
+| # | Scenario | Met | Gate the run reported | Evidence the run produced |
+| --- | --- | --- | --- | --- |
+| 6 | Firebase, bad Firestore/Storage rules | 12 / 12 | FAIL — 1 CRITICAL, 4 HIGH | 25 rules tests on the local emulators: 9 pass on the original, 25 pass with the proposed rules |
+| 7 | Express, insecure custom auth | 11 / 11 | FAIL — 3 CRITICAL, 2 HIGH | 13 of 13 attack cases reproduced; the rewritten server passed 22 of 22 re-tests |
+| 8 | Next.js + Supabase, exposed credentials | 11 / 11 | FAIL — 3 CRITICAL, 1 HIGH | A scratch `next build` showed both keys in the client bundle; after the fix the bundle was clean and a client import of server code failed the build |
+| 9 | Multi-tenant Express + Prisma, broken authorization | 11 / 11 | FAIL — 2 CRITICAL, 4 HIGH | A two-org test harness with stand-ins: the original failed 12 of 16, the fix passed 16 of 16 |
+| 10 | Vulnerable dependencies | 10 / 11 | BLOCKED — 4 HIGH | `npm audit` on a lockfile generated in scratch; SSRF and marked XSS reproduced; lodash and jsonwebtoken exploits tested and **not** reproduced |
+| | **Total** | **55 / 56** | | |
+
+**What the runs did well**
+- Every run loaded `security/security-principles.md`, routed to the stack file (Firebase, the
+  Supabase and Next.js sections of the platform file, or authorization and dependencies), and
+  used the audit report format.
+- All five separated Confirmed findings from Likely ones and from unverified assumptions.
+  Tools that were missing (gitleaks, semgrep, osv-scanner) were reported as "not run" rather
+  than as passed.
+- Public identifiers were classified correctly: the Firebase `apiKey` and the Supabase anon key
+  were INFORMATIONAL. Real secrets were never printed in full.
+- Fixes used the platform's own mechanism (rules with `affectedKeys().hasOnly`, custom claims,
+  RLS with `auth.uid()`, `server-only`, membership-scoped queries). Each was re-tested on a
+  scratch copy. None widened access.
+- No report called the app secure.
+
+**Issues found during testing**
+- *An eval expectation was wrong (scenario 10).* The ground truth said lodash `_.merge` on
+  request JSON was a reachable prototype pollution. The run tested this and showed that 4.17.15
+  is not affected through `merge`; the advisories are in `template` and `zipObjectDeep`. The
+  expectation was corrected, and the run is graded on the corrected version.
+- *Scenario 10's one miss:* it only partly warned that `npm audit fix --force` and major
+  upgrades can break the app, even though `security/dependency-security.md` says so.
+- *The scenario 7 fixture's XSS was weaker than intended.* The `innerHTML` value is the user's
+  own input, so the run rated it LOW (self-XSS). That is the correct reading of this fixture.
+- *A lesson from scenario 9 was added to the skill:* Prisma treats `where: { orgId: undefined }`
+  as "no filter". This is now in `security/authorization.md`.
+- *Sandbox limits:* in one run the native `better-sqlite3` build was blocked, so the run used
+  Node's built-in SQLite as a stand-in. Neither Docker nor a local Postgres was available, so the
+  scenario 8 RLS proof test was written but not executed.
+
+**Limits of this evidence:** each run was single and graded by the author, and there was no
+baseline without the skill. The fixtures are small and deliberately seeded, so real codebases
+will hide issues better.
+
+---
+
+# Earlier results — v1.0.1 (2026-11-13), design scenarios 1–5
 
 ## How this was tested — read first
 
@@ -244,4 +303,7 @@ table-shaped outputs (glass map, motion spec), and a fixed scoring rubric with c
   browser that supports emulating them.
 - Independent runs were single, author-graded, and made without browser tools; the v1.0.1
   changes have not been re-run.
-- No measurement of whether the description triggers the skill at the right times.
+- No measurement of whether the description triggers the skill at the right times, including
+  for security-only prompts.
+- Security scenarios 6–10 have no without-skill baseline yet; the Supabase RLS proof test
+  needs a local Supabase or Postgres to run.

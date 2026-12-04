@@ -40,6 +40,29 @@ Apple's documentation is © Apple Inc. This skill does not reproduce it. Apple, 
 SF Pro, SF Symbols, SwiftUI, UIKit, AppKit, iOS, iPadOS, macOS and Apple Pay are trademarks of
 Apple Inc. This project is not affiliated with or endorsed by Apple.
 
+## Security standards (OWASP)
+
+The `security/` folder and the security checklists are original text. They cite category and
+chapter names so readers can find the source; they do not reproduce OWASP text. Checked
+December 2026:
+
+| Project | Version used | License (as found) | Used for |
+| --- | --- | --- | --- |
+| [OWASP Top 10](https://top10.owasp.org/2025) | 2025 | CC BY 3.0 (page footer) | Category names A01–A10 used to tag findings |
+| [OWASP ASVS](https://github.com/OWASP/ASVS) | 5.0.0 (May 2025) | CC BY-SA 4.0 | Chapter names V1–V17; structure of verification topics |
+| [OWASP MASVS](https://github.com/OWASP/masvs) | 2.1.0 | CC BY-SA 4.0 | Mobile control-group names |
+| [OWASP MASTG](https://github.com/OWASP/mastg) | 2.0.0 | CC BY-SA 4.0 | Referenced as the mobile testing procedure source |
+| [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org) | current | CC BY-SA 4.0 | Password-hashing parameters, session and header guidance (facts, restated) |
+
+OWASP is a trademark of the OWASP Foundation. This project is not affiliated with or endorsed
+by OWASP. Nothing here is a certification or a compliance claim.
+
+Platform security facts were summarized from vendor documentation: Firebase (Security Rules,
+App Check, Cloud Functions, Authentication), Supabase (Row Level Security, API keys), Convex
+(authentication, internal functions, validation), Next.js (Server Actions, data security,
+environment variables), Apple (Keychain Services, App Transport Security, App Attest,
+AuthenticationServices), Android, Expo and Flutter, and NIST SP 800-63B for password guidance.
+
 ## Other standards
 
 - Web Content Accessibility Guidelines (WCAG) 2.2 — W3C

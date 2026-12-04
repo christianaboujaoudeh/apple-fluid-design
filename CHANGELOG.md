@@ -2,6 +2,32 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com). Versioning: [SemVer](https://semver.org).
 
+## [1.1.0] — 2026-12-04
+
+### Added
+- Security engine: `security/` with 16 files — principles hub (activation, routing, severity,
+  confidence, standards map), threat modeling, authentication, authorization, database, API,
+  input validation, secure coding, data protection, dependencies, secrets, infrastructure,
+  deployment, testing, Firebase, and per-platform guidance (Supabase, Convex, Node/Express,
+  React, Next.js, Vue, plain web, PWA, SwiftUI/UIKit, React Native, Flutter, Android).
+- `workflows/security-audit.md` — the "Audit my application security" mode.
+- Three independent quality gates: `checklists/engineering-quality.md`,
+  `checklists/security-quality.md`, `checklists/release-gates.md` (alongside the existing
+  design rubric).
+- Five security eval scenarios (6–10) with intentionally vulnerable fixtures in
+  `evals/security-fixtures/`.
+
+### Changed
+- The ten phases are now: discovery, product structure, design, Liquid Glass, motion, security
+  planning, implementation, testing, visual validation, final audit. Direction and design
+  system merged into Phase 3; refinement folded into visual validation. Phase references in
+  references and workflows renumbered.
+- `SKILL.md`: description, non-negotiable 9 (security), routing rows, Design Brief security
+  line, output contract (security plan, release-gates header), calibration rows, three-gate
+  scoring.
+- `workflows/new-app-design.md`, `existing-app-redesign.md`, `platform-adaptation.md`: security
+  steps. `evals/validate.py` checks the `security/` folder.
+
 ## [1.0.1] — 2026-11-13
 
 ### Changed

@@ -267,7 +267,7 @@ Tauri `window-vibrancy`) over CSS imitation; they respect system accessibility s
   should at least follow `prefers-color-scheme`; for media-heavy screens, sample luminance (or
   assume dark over photos) and use a dimming layer.
 
-## 10. Glass map template (Phase 5 output)
+## 10. Glass map template (Phase 4 output)
 
 | Surface | Layer | Glass? | Variant | Tint | Fallback (old OS / reduced transparency / web) |
 | --- | --- | --- | --- | --- | --- |

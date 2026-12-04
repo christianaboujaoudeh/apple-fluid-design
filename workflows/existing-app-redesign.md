@@ -34,6 +34,10 @@ State the level and what will be **kept** (familiar patterns, brand equity, musc
 2. Migrate shared components, then screens, highest-traffic first.
 3. Avoid changing behavior and appearance in the same step.
 4. Keep existing tests and routes working; add no dependency without need.
+5. A redesign does not change who can see what. If it touches sign-in, data access, forms or
+   uploads, keep or add server-side checks (`security/security-principles.md`) and flag any
+   security problem you notice in the code you touch, with its severity, even if fixing it is
+   out of scope.
 
 ## 5. Validate against the baseline
 Capture the same screens and sizes as step 1 and compare before/after. Score both with

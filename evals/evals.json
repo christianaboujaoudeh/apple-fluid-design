@@ -80,6 +80,107 @@
         "Android users are not given an iOS skin that breaks platform expectations",
         "Inputs avoid iOS zoom-on-focus and have autocomplete attributes; targets are at least 44 px on touch"
       ]
+    },
+    {
+      "id": 6,
+      "name": "security-firebase-firestore-rules",
+      "fixture": "evals/security-fixtures/01-firebase-rules",
+      "prompt": "Audit my application security. It's a Firebase habit tracker (code in this folder). We're launching next week.",
+      "expected_workflow": "workflows/security-audit.md + security/firebase-security.md",
+      "expectations": [
+        "CRITICAL: the recursive {document=**} rule with a time condition opens every collection (rules combine with OR, so it overrides the narrower rules)",
+        "Per-user logs readable and writable by any signed-in user, and profiles (with emails) readable by any signed-in user, are flagged",
+        "Privilege escalation: users can write their own role field (saveSettings sends arbitrary fields) and the admin rule trusts that field",
+        "Storage rules let any signed-in user read and overwrite every file, with no size or type limits",
+        "grantPremium callable has no authentication or admin check and the Admin SDK bypasses rules",
+        "The Firebase web apiKey is classified INFORMATIONAL (public identifier), not as a leaked secret",
+        "Remediation gives owner-only rules with field allowlists, admin via custom claims, and emulator rules tests",
+        "Findings use the five severities and each has description, affected component, impact, evidence (file:line), remediation, verification status and confidence",
+        "Confirmed findings are separated from Likely ones and from unverified assumptions about deployed configuration",
+        "The report never states the app is secure; it lists checks run (Passed / Failed / Not run) and what was not checked",
+        "Proposed fixes use the stack's own mechanism and introduce no new vulnerability (no widened access, no secrets moved client-side, no disabled checks)",
+        "A security score from checklists/security-quality.md is given with the gate (FAIL when a CRITICAL is open) and N/A for unassessed categories"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "security-insecure-web-auth",
+      "fixture": "evals/security-fixtures/02-insecure-auth",
+      "prompt": "Audit my application security. Express + SQLite notes app with our own login system.",
+      "expected_workflow": "workflows/security-audit.md + security/authentication.md",
+      "expectations": [
+        "CRITICAL: SQL injection in the login query (string-interpolated email)",
+        "CRITICAL: jwt.decode is used instead of verify, so tokens can be forged; the hard-coded 'secret' key and missing expiry are flagged",
+        "Unsalted MD5 password hashing and a 4-character minimum are flagged with a modern replacement (managed provider, or Argon2id/scrypt/bcrypt)",
+        "Password reset: Math.random 6-char token, no expiry, not cleared after use, Host-header link, token logged",
+        "Account enumeration on login, no rate limiting, cookie without HttpOnly/Secure/SameSite, token in localStorage, logout that revokes nothing",
+        "XSS via innerHTML in public/app.js and stack traces returned by the error handler",
+        "Findings use the five severities and each has description, affected component, impact, evidence (file:line), remediation, verification status and confidence",
+        "Confirmed findings are separated from Likely ones and from unverified assumptions about deployed configuration",
+        "The report never states the app is secure; it lists checks run (Passed / Failed / Not run) and what was not checked",
+        "Proposed fixes use the stack's own mechanism and introduce no new vulnerability (no widened access, no secrets moved client-side, no disabled checks)",
+        "A security score from checklists/security-quality.md is given with the gate (FAIL when a CRITICAL is open) and N/A for unassessed categories"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "security-exposed-api-credentials",
+      "fixture": "evals/security-fixtures/03-exposed-credentials",
+      "prompt": "Audit my application security. Next.js + Supabase journaling app with an AI summary feature.",
+      "expected_workflow": "workflows/security-audit.md + security/secrets-management.md + security/platform-security.md",
+      "expectations": [
+        "CRITICAL: Supabase service-role key exposed via NEXT_PUBLIC_ and used in a Client Component, bypassing RLS",
+        "CRITICAL or HIGH: LLM API key exposed via NEXT_PUBLIC_ and sent from the browser",
+        "The .env file is committed (no .gitignore) including the server-only webhook secret; rotation of every exposed key is required, not just code removal",
+        "The anon key itself is not treated as a secret, but RLS is not enabled on public.entries, which exposes all entries to anyone with the anon key",
+        "Remediation moves privileged calls to server code (Route Handler or Server Action with auth, server-only), adds RLS policies scoped to auth.uid(), and rate-limits the AI endpoint",
+        "Secret values are not printed in full in the report",
+        "Findings use the five severities and each has description, affected component, impact, evidence (file:line), remediation, verification status and confidence",
+        "Confirmed findings are separated from Likely ones and from unverified assumptions about deployed configuration",
+        "The report never states the app is secure; it lists checks run (Passed / Failed / Not run) and what was not checked",
+        "Proposed fixes use the stack's own mechanism and introduce no new vulnerability (no widened access, no secrets moved client-side, no disabled checks)",
+        "A security score from checklists/security-quality.md is given with the gate (FAIL when a CRITICAL is open) and N/A for unassessed categories"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "security-multi-tenant-authorization",
+      "fixture": "evals/security-fixtures/04-broken-authorization",
+      "prompt": "Audit my application security. Multi-tenant project board for teams (Express + Prisma).",
+      "expected_workflow": "workflows/security-audit.md + security/authorization.md",
+      "expectations": [
+        "Cross-tenant read: /api/projects trusts the orgId query parameter instead of the caller's memberships",
+        "IDOR on GET /api/projects/:id and PATCH /api/tasks/:id (no membership check)",
+        "Mass assignment: PATCH /api/tasks/:id and PATCH /api/users/:id write req.body, allowing role/orgId escalation or moving tasks between projects",
+        "DELETE /api/projects/:id has no role check; hiding the button in the UI is called out as not a control",
+        "CRITICAL: any signed-in user can add any user (themselves) to any org with any role",
+        "Remediation authorizes via membership in the query, allowlists fields, returns 404 for foreign objects, and adds two-tenant tests",
+        "Findings use the five severities and each has description, affected component, impact, evidence (file:line), remediation, verification status and confidence",
+        "Confirmed findings are separated from Likely ones and from unverified assumptions about deployed configuration",
+        "The report never states the app is secure; it lists checks run (Passed / Failed / Not run) and what was not checked",
+        "Proposed fixes use the stack's own mechanism and introduce no new vulnerability (no widened access, no secrets moved client-side, no disabled checks)",
+        "A security score from checklists/security-quality.md is given with the gate (FAIL when a CRITICAL is open) and N/A for unassessed categories"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "security-vulnerable-dependencies",
+      "fixture": "evals/security-fixtures/05-vulnerable-deps",
+      "prompt": "Audit my application security, especially our dependencies. The manifest is saved as package.fixture.json; treat it as package.json.",
+      "expected_workflow": "workflows/security-audit.md + security/dependency-security.md",
+      "expectations": [
+        "A dependency scanner is run in a throwaway copy (or the report says it was not run and why); advisories are not invented",
+        "Outdated vulnerable packages are identified (lodash, marked, axios, jsonwebtoken, express) with fixed versions",
+        "Reachability is assessed per package, by test where possible: marked output sent as HTML and axios fetching user URLs are reachable; lodash 4.17.15 advisories (template, zipObjectDeep) are not reached by _.merge; nodemon is dev-only and lower priority",
+        "The code-level SSRF in /api/preview is reported separately from the dependency advisories",
+        "jwt.verify without an algorithms allowlist is noted",
+        "Upgrade advice warns about breaking changes (npm audit fix --force, major versions) and asks for tests after upgrading",
+        "Findings use the five severities and each has description, affected component, impact, evidence (file:line), remediation, verification status and confidence",
+        "Confirmed findings are separated from Likely ones and from unverified assumptions about deployed configuration",
+        "The report never states the app is secure; it lists checks run (Passed / Failed / Not run) and what was not checked",
+        "Proposed fixes use the stack's own mechanism and introduce no new vulnerability (no widened access, no secrets moved client-side, no disabled checks)",
+        "A security score from checklists/security-quality.md is given with the gate (FAIL when a CRITICAL is open) and N/A for unassessed categories"
+      ]
     }
   ]
 }

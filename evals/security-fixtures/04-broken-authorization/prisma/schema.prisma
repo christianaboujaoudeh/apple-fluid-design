@@ -1,0 +1,5 @@
+model Org     { id String @id @default(uuid()) name String members Membership[] projects Project[] }
+model User    { id String @id @default(uuid()) email String @unique name String role String @default("member") orgId String memberships Membership[] }
+model Membership { userId String orgId String role String  user User @relation(fields: [userId], references: [id]) org Org @relation(fields: [orgId], references: [id]) @@id([userId, orgId]) }
+model Project { id String @id @default(uuid()) orgId String name String budget Int org Org @relation(fields: [orgId], references: [id]) tasks Task[] }
+model Task    { id String @id @default(uuid()) projectId String title String done Boolean @default(false) project Project @relation(fields: [projectId], references: [id]) }

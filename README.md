@@ -1,11 +1,14 @@
 # Apple Fluid Design
 
-An agent skill that makes Claude design, build, animate and review apps the way a careful
-Apple-platform design team would: decide what the product needs first, keep content in charge,
-use Liquid Glass only where it belongs, make motion earn its place, and look at the rendered
-result before calling it done.
+An agent skill that makes Claude design, architect, build, animate, secure, test and review apps
+the way a careful Apple-platform product team would: decide what the product needs first, keep
+content in charge, use Liquid Glass only where it belongs, make motion earn its place, plan
+security before writing code, and look at the rendered result before calling it done.
 
-> **Independent project.** Not affiliated with, sponsored by, or endorsed by Apple Inc. Apple,
+**DESIGN → ARCHITECT → BUILD → ANIMATE → SECURE → TEST → REVIEW**
+
+> **Independent project.** Not affiliated with, sponsored by, or endorsed by Apple Inc. or the
+> OWASP Foundation. Apple,
 > Liquid Glass, SF Symbols, SwiftUI, iOS, iPadOS and macOS are trademarks of Apple Inc. On
 > non-Apple platforms this skill produces *Apple-inspired* interfaces and says so.
 
@@ -21,8 +24,8 @@ material on the floating toolbar and tab bar only.*
 - **Design intelligence, not a style sheet.** Every task starts with a Design Brief and one of
   four design modes chosen from the product — *Native & Functional*, *Premium*, *Expressive*,
   *Flagship* — each with an explicit budget for glass, motion, color and type.
-- **Ten-phase workflow**: discovery → structure → direction → system → Liquid Glass → motion →
-  implementation → visual validation → refinement → final audit.
+- **Ten-phase workflow**: discovery → product structure → design → Liquid Glass → motion →
+  security planning → implementation → testing → visual validation → final audit.
 - **Liquid Glass done properly**: the two-layer model, variants, native SwiftUI/UIKit/AppKit
   APIs with fallbacks, and honest translucent adaptations for web, Flutter and React Native.
 - **Motion with a job**: spring presets, velocity handoff, momentum projection, interruption,
@@ -30,8 +33,18 @@ material on the floating toolbar and tab bar only.*
 - **Platform-aware code**: SwiftUI, UIKit, iOS/iPadOS, macOS, web, PWA, React, Next.js, Vue,
   React Native, Flutter — each within what the platform can really do.
 - **Accessibility as a gate**: contrast is computed, targets measured, system settings honored.
-- **A 100-point review rubric** that separates *verified* from *estimated* scores and triggers
-  another refinement pass below 85.
+- **Secure development built in**: a lightweight threat model (STRIDE) before code, authorization
+  written as rules before data access, and stack-specific guidance for Firebase (Firestore,
+  Auth, Storage, Functions), Supabase, Convex, Node/Express, React, Next.js, Vue, plain web,
+  PWAs, SwiftUI/UIKit, React Native and Flutter — grounded in OWASP Top 10:2025, ASVS 5.0,
+  MASVS 2.1 and MASTG.
+- **Security Audit mode**: "Audit my application security" maps the architecture, inspects auth,
+  authorization, database rules, APIs, secrets, dependencies and deployment, runs safe local
+  checks, and reports CRITICAL→INFORMATIONAL findings with evidence, confidence and
+  verification status. It never declares an app "secure".
+- **Three independent quality gates** — Design (100-point rubric), Engineering and Security —
+  scored separately. A great design score never offsets a security hole; an open CRITICAL
+  finding blocks "production-ready"; unassessed areas are reported as such, not guessed.
 
 ## Install
 
@@ -81,6 +94,9 @@ Add a product-to-detail zoom transition and a draggable bottom sheet to this pag
 Adapt our iOS shopping app design into a responsive PWA with Next.js.
 Create a design system (tokens + components) for our Flutter app.
 Review this screen and score it.
+Audit my application security.
+Check my Firestore rules before we launch.
+Build a team task app with Supabase — set up auth and row-level security properly.
 ```
 
 ## Structure
@@ -98,10 +114,20 @@ apple-fluid-design/
 │   ├── motion-principles.md · animation-and-springs.md · gestures-and-interactions.md
 │   ├── accessibility.md
 │   └── platform-guidelines.md   Capability matrix and per-stack guidance
-├── workflows/               Step-by-step procedures for each kind of request
-├── checklists/              100-point rubric + glass, motion and accessibility audits
+├── security/                Security engine, loaded on demand
+│   ├── security-principles.md   Hub: when to activate, routing, severity, confidence, standards
+│   ├── threat-modeling.md       Proportional Security Plan + STRIDE
+│   ├── authentication.md · authorization.md · database-security.md · api-security.md
+│   ├── input-validation.md · secure-coding.md · data-protection.md
+│   ├── dependency-security.md · secrets-management.md
+│   ├── infrastructure-security.md · deployment-security.md · security-testing.md
+│   ├── firebase-security.md     Firestore/Storage rules, Functions, App Check, 10-point inspection
+│   └── platform-security.md     Supabase, Convex, Node, React, Next.js, Vue, web, PWA, Apple, RN, Flutter
+├── workflows/               Step-by-step procedures, including security-audit.md
+├── checklists/              Design rubric + glass, motion, accessibility audits;
+│                            engineering-quality, security-quality and release-gates
 ├── examples/                Four worked examples; runnable demos in examples/demo/
-├── evals/                   Test prompts, expectations, and recorded results
+├── evals/                   Ten scenarios (five design, five security), fixtures, results
 ├── docs/screenshots/        Captures of the demo
 ├── ATTRIBUTION.md · CHANGELOG.md · CONTRIBUTING.md · LICENSE
 ```
@@ -135,6 +161,10 @@ fluid-motion skill and Liquid Glass implementation skills (credited in
   builds. Without them the skill reports estimated scores and tells you what to check.
 - In a single-run comparison the skill met 37 of 38 graded expectations against 20 without it,
   at 30–80% more tokens; the unassisted model was already strong on two of five scenarios.
+- The security engine is guidance plus a review method, not a scanner or a penetration test. It
+  reads code and runs safe local tools; it cannot see deployed rules, dashboards or cloud IAM
+  unless you show them. It does not certify compliance with any standard or law. Have
+  high-risk apps (health, finance, children's data) reviewed by a security professional.
 - Test status and known weaknesses are recorded in [evals/TEST-RESULTS.md](evals/TEST-RESULTS.md).
 
 ## Versioning
