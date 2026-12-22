@@ -26,7 +26,7 @@ State the level and what will be **kept** (familiar patterns, brand equity, musc
 - Remove before adding: decorative gradients, nested cards, content-layer blur, redundant
   borders, entrance animations, duplicate actions.
 - Glass: usually *subtract* — strip blur from content, keep or add it only on floating chrome
-  (`references/liquid-glass.md`). On iOS 26 migrations, first delete code that fights system
+  (`references/liquid-glass.md`). On iOS 26/27 migrations, first delete code that fights system
   materials (opaque bar backgrounds, custom sheet backgrounds).
 
 ## 4. Implement incrementally

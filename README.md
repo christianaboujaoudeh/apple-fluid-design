@@ -38,7 +38,13 @@ material on the floating toolbar and tab bar only.*
   haptics, and a reduced-motion version of everything.
 - **Platform-aware code**: SwiftUI, UIKit, iOS/iPadOS, macOS, web, PWA, React, Next.js, Vue,
   React Native, Flutter — each within what the platform can really do.
+- **Current with the 27 releases**: iOS, iPadOS and macOS 27 requirements, iPhone Duo (the folding
+  iPhone), resizable iPhone apps and touch on the Mac, checked against Apple's documentation in
+  December 2026.
 - **Accessibility as a gate**: contrast is computed, targets measured, system settings honored.
+- **Measured, not guessed**: `scripts/inspect-web.mjs` renders a page at three widths in light and
+  dark and measures contrast, targets, names, overflow, glass misuse and accessibility settings;
+  `scripts/contrast.py` gives the worst-case ratio for text on translucent surfaces.
 - **Secure development built in**: a lightweight threat model (STRIDE) before code, authorization
   written as rules before data access, and stack-specific guidance for Firebase (Firestore,
   Auth, Storage, Functions), Supabase, Convex, Node/Express, React, Next.js, Vue, plain web,
@@ -119,7 +125,8 @@ apple-fluid-design/
 │   ├── liquid-glass.md          Layer model, native APIs, honest adaptations
 │   ├── motion-principles.md · animation-and-springs.md · gestures-and-interactions.md
 │   ├── accessibility.md
-│   └── platform-guidelines.md   Capability matrix and per-stack guidance
+│   ├── platform-guidelines.md   Capability matrix and per-stack guidance
+│   └── apple-platforms-27.md    iOS/macOS 27, iPhone Duo, touch on the Mac, API versions
 ├── security/                Security engine, loaded on demand
 │   ├── security-principles.md   Hub: when to activate, routing, severity, confidence, standards
 │   ├── threat-modeling.md       Proportional Security Plan + STRIDE
@@ -133,7 +140,8 @@ apple-fluid-design/
 ├── checklists/              Design rubric + glass, motion, accessibility audits;
 │                            engineering-quality, security-quality and release-gates
 ├── examples/                Four worked examples; runnable demos in examples/demo/
-├── evals/                   Ten scenarios (five design, five security), fixtures, results
+├── scripts/                 contrast.py (Python) and inspect-web.mjs (Node + playwright-core)
+├── evals/                   Eleven scenarios, fixtures, script tests, results
 ├── docs/screenshots/        Captures of the demo
 ├── docs/media/              Promo video, thumbnail, storyboard and the source that renders them
 ├── ATTRIBUTION.md · CHANGELOG.md · CONTRIBUTING.md · LICENSE
@@ -155,7 +163,7 @@ fluid-motion skill and Liquid Glass implementation skills (credited in
 | Review-only, motion-only (web), or SwiftUI-only coverage | One workflow from brief to audited code across native, web and cross-platform |
 | Native and imitation glass blurred together | Explicit capability matrix and an honest-claims checklist |
 | Scores or verdicts without stating what was actually inspected | Verified vs. estimated scoring tied to evidence |
-| Large always-loaded context (one bundles 120+ guideline pages) | ~150-line entry file; references loaded per phase |
+| Large always-loaded context (one bundles 120+ guideline pages) | ~200-line entry file; references loaded per phase |
 
 ## Limitations
 
@@ -166,7 +174,9 @@ fluid-motion skill and Liquid Glass implementation skills (credited in
   <https://developer.apple.com/design/human-interface-guidelines/>.
 - Visual validation needs tools: a browser for web builds, Xcode and a simulator for Apple
   builds. Without them the skill reports estimated scores and tells you what to check.
-- In a single-run comparison the skill met 37 of 38 graded expectations against 20 without it,
+- `scripts/inspect-web.mjs` needs Node, `playwright-core` and a Chromium-based browser. It covers
+  measurable defects only; hierarchy, taste and motion feel still need eyes.
+- In a single-run comparison (v1.0.0) the skill met 37 of 38 graded expectations against 20 without it,
   at 30–80% more tokens; the unassisted model was already strong on two of five scenarios.
 - The security engine is guidance plus a review method, not a scanner or a penetration test. It
   reads code and runs safe local tools; it cannot see deployed rules, dashboards or cloud IAM

@@ -1,7 +1,7 @@
 # Workflow: Liquid Glass Implementation
 
-Use when the request mentions Liquid Glass, glass, frosted, blur, translucency, or the iOS 26
-design. Read `references/liquid-glass.md` first.
+Use when the request mentions Liquid Glass, glass, frosted, blur, translucency, or the iOS 26/27
+design. Read `references/liquid-glass.md` first, plus `references/apple-platforms-27.md` for native.
 
 ## 1. Classify the platform
 - **Native, iOS/iPadOS/macOS 26+ SDK** → real Liquid Glass.
@@ -41,7 +41,8 @@ flat background adds cost and no value.
 
 ## 6. Validate
 Render over the lightest, darkest and busiest content that can scroll beneath. Check text
-contrast in each case, both appearances, the accessibility settings, and scrolling frame rate.
+contrast in each case (`scripts/contrast.py` gives the worst case for a translucent fill), both
+appearances, the accessibility settings, and scrolling frame rate.
 Run `checklists/liquid-glass-audit.md`.
 
 A worked example: `examples/dashboard.md`.

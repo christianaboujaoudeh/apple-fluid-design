@@ -32,7 +32,8 @@ Background and fixes: `references/liquid-glass.md`.
       layout modifiers, grouped in a container.
 - [ ] `.interactive()` only on touchable elements; hit area matches the glass shape.
 - [ ] Morphs use `glassEffectID` + namespace + animation.
-- [ ] `#available` gating with a material fallback for older OS versions.
+- [ ] `#available` gating with a material fallback if the app supports anything below 26.
+- [ ] No reliance on `UIDesignRequiresCompatibility` (ignored when built for 27).
 - [ ] No glass on lazily repeated content.
 
 ## Adaptation (web, PWA, Flutter, React Native)

@@ -9,7 +9,7 @@ implement it natively, and how to approximate it honestly elsewhere.
 Primary sources to check for current details: Apple HIG *Materials*, *Color*, *Layout*; Apple
 docs *Applying Liquid Glass to custom views*, *Landmarks: Building an app with Liquid Glass*;
 WWDC25 *Meet Liquid Glass*, *Get to know the new design system*, *Build a SwiftUI app with the
-new design*.
+new design*. For iOS/macOS 27, iPhone Duo and API versions: `references/apple-platforms-27.md`.
 
 ## 1. The two-layer model
 
@@ -91,7 +91,7 @@ Neighboring glass shapes belong in one container (SwiftUI `GlassEffectContainer`
 ## 6. Native implementation (SwiftUI, iOS/iPadOS/macOS 26+)
 
 Standard bars, tab views, sheets, popovers, menus and toolbars adopt the material automatically
-when built with the iOS 26 SDK. **Start by removing code that fights it**: opaque
+when built with the iOS 26 SDK or later. **Start by removing code that fights it**: opaque
 `toolbarBackground`, custom `UIBarAppearance` backgrounds, `presentationBackground` on partial
 sheets, hand-built bottom bars.
 
@@ -147,11 +147,13 @@ Implementation rules:
   on lazily repeated list content.
 - Gate custom glass with `if #available(iOS 26, *)` and fall back to `.background(.regularMaterial,
   in: shape)` (or `.thinMaterial`) below it.
-- **Do not raise the deployment target to avoid writing the fallback.** Unless the user states a
-  minimum OS, assume the previous major version must still work (iOS 18 alongside iOS 26) and
-  put the gate in one shared modifier, as below. An iOS 26-only target is the user's decision.
-- `UIDesignRequiresCompatibility` in Info.plist keeps the old look temporarily; treat it as a
-  migration crutch, not a design decision.
+- **Do not raise an existing deployment target to avoid writing the fallback.** That is the user's
+  decision. If the app supports anything below 26, put the gate in one shared modifier, as below.
+  How to pick a minimum for a new app: `references/apple-platforms-27.md`.
+- `UIDesignRequiresCompatibility` is not a way out: the system ignores it when you build for
+  iOS/macOS 27 or later. Migrate instead.
+- For a custom bar over scrolling content use `.safeAreaBar(edge:)`, which adds the scroll edge
+  effect, rather than painting a background.
 
 ```swift
 // Fallback-aware modifier for custom floating controls
@@ -221,8 +223,8 @@ is actually underneath:
 
 **Selection on translucent bars.** Unlike native glass, a CSS material does not re-tint its
 labels as content changes beneath it. Keep every label on it in the `label` color and show the
-selected item with a fill and heavier weight — not accent-colored text. Measured on this skill's
-demo: accent text on a 68% white material is 4.5:1 over a plain page but 2.97:1 when accent-
+selected item with a fill and heavier weight — not accent-colored text. Check any pair with
+`python scripts/contrast.py <text> <translucent fill>`. Measured on this skill's demo: accent text on a 68% white material is 4.5:1 over a plain page but 2.97:1 when accent-
 colored chart marks scroll under it. For the same reason keep the dark fill at ≥ 70% opacity.
 
 Performance: `backdrop-filter` re-blurs every frame anything behind it changes. Keep glass

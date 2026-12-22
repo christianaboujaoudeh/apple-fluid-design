@@ -1,3 +1,18 @@
+# Test Results — v1.2.0 (2026-12-22)
+
+**Scripts** (`python evals/test_scripts.py`, Chromium on Windows): all checks pass. The inspector
+found all 12 planted defects in `evals/inspect-fixture/broken.html`, did not flag the passing
+text, and listed text on a gradient as not measured. It reported no failures on
+`examples/demo/dashboard.html` or on `examples/demo/sheet.html` with the sheet open.
+
+**Closed from the earlier list:** the demos' `prefers-reduced-transparency` and `prefers-contrast`
+fallbacks have now been rendered with those settings emulated. The dashboard's bars turn opaque.
+
+**Not tested:** scenario 11 and the changed guidance have not been run by an agent, with or without
+the skill. The new Swift was checked against Apple's documentation pages but not compiled.
+
+---
+
 # Test Results — v1.1.0 (2026-12-04)
 
 Scenarios 1–5 (design) were tested on v1.0.x and are reported further down. Scenarios 6–10
@@ -299,8 +314,6 @@ table-shaped outputs (glass map, motion spec), and a fixed scoring rubric with c
 
 - Swift examples are uncompiled; iOS 26 API details should be checked against current Apple
   documentation.
-- `prefers-reduced-transparency` and `prefers-contrast` fallbacks are written but untested in a
-  browser that supports emulating them.
 - Independent runs were single, author-graded, and made without browser tools; the v1.0.1
   changes have not been re-run.
 - No measurement of whether the description triggers the skill at the right times, including

@@ -13,7 +13,7 @@ description: >
   estimated results. Independent project, not affiliated with Apple or OWASP.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Apple Fluid Design
@@ -39,9 +39,10 @@ product, build them securely, then check them.
 6. **Honest platform claims.** A web or Flutter build is "Apple-inspired". Never say it is native
    Liquid Glass. Never ship Apple's SF fonts or Apple logos in non-Apple-platform builds.
 7. **No invented guidance.** If a value comes from your judgment rather than Apple or a standard
-   (WCAG), say so. If an API might have changed, tell the user to check current documentation.
+   (WCAG), say so. If an API might have changed, look it up before using it: Apple's documentation is
+   readable as Markdown (`references/apple-platforms-27.md`).
 8. **Look at what you built.** When a browser, simulator or screenshot tool exists, render and
-   inspect before declaring done. Report scores as **Verified** (inspected) or **Estimated**.
+   inspect before declaring done. For web, `scripts/inspect-web.mjs` does the measuring. Report scores as **Verified** (inspected) or **Estimated**.
 9. **Security is designed in, not bolted on.** Authorization lives on the server or in database
    rules, never in hidden buttons. Secrets never reach client code. Use the stack's own
    mechanism (Firestore rules, RLS, Keychain) before generic advice. Never call an app "secure":
@@ -78,7 +79,7 @@ Full workflows expand these. Skip none silently; if a phase does not apply, say 
 | 4 | Liquid Glass | Glass map: which surfaces, which variant, fallbacks | `references/liquid-glass.md` |
 | 5 | Motion | Motion spec: each animation's job, curve, interruption, reduced-motion version | `references/motion-principles.md`, `animation-and-springs.md`, `gestures-and-interactions.md` |
 | 6 | Security planning | Security Plan: assets, trust boundaries, auth, one authorization sentence per resource, threats | `security/security-principles.md`, `security/threat-modeling.md` |
-| 7 | Implementation | Production code in the target stack, with the planned controls | `references/platform-guidelines.md`, the `security/` topic files the code touches |
+| 7 | Implementation | Production code in the target stack, with the planned controls | `references/platform-guidelines.md`, `apple-platforms-27.md` for native Apple, the `security/` topic files the code touches |
 | 8 | Testing | Build, tests, authorization tests, safe scanners — each Passed / Failed / Not run | `security/security-testing.md` |
 | 9 | Visual validation | Screenshots at key sizes, light + dark; fixes re-inspected | `workflows/design-review.md` |
 | 10 | Final audit | Three independent gates: design, engineering, security | `checklists/release-gates.md` |
@@ -97,7 +98,7 @@ would change the mode or platform, and otherwise state your assumption.
 DESIGN BRIEF
 Product / purpose:      one sentence — the job the app does
 Audience & context:     who, where, how often, how long per session
-Platform & framework:   e.g. SwiftUI, iOS 18+ with iOS 26 glass | Next.js PWA | Flutter iOS+Android
+Platform & framework:   e.g. SwiftUI, iOS 26+, 27 APIs gated | Next.js PWA | Flutter iOS+Android
 Primary tasks (≤3):     the actions that must be fastest
 Content hierarchy:      what the eye must find first, second, third
 Functional complexity:  low | medium | high  (data density, number of features)
@@ -154,6 +155,7 @@ the one in `workflows/security-audit.md`.
 
 | Situation | Wrong | Right |
 | --- | --- | --- |
+| iPhone layout | Sized from `UIScreen.main.bounds`, custom bottom bar | Size classes and system bars, so it survives resizing and iPhone Duo |
 | Expense tracker, daily use | Glass cards on a gradient mesh, bouncy entrance on every row | Mode A/B: grouped lists, system bars, one tinted primary action, no row animation |
 | Fitness workout screen | Static modal with fade | Mode C: live metrics as content, glass floating controls over a map, sheet that tracks the finger |
 | Web dashboard "with Liquid Glass" | `backdrop-filter` on every widget | Opaque widget surfaces; glass only on the sticky toolbar and the command palette |
@@ -177,6 +179,15 @@ average them; a high design score never offsets a security finding; any open CRI
 finding means not production-ready and is reported first; an area you did not inspect is "Not
 assessed", never a guessed number. Design below 85 with tools available → refine and re-inspect
 (max three cycles). Without tools, give Estimated scores and list the checks not performed.
+
+## Scripts
+
+Run these; don't read them. They live in this skill's folder.
+
+- `python scripts/contrast.py "<text>" "<background>"` — WCAG ratio, with the worst case for
+  translucent fills. Use it for every ratio you state.
+- `node scripts/inspect-web.mjs <url or file> --out <temp folder>` — screenshots and measurements
+  of a rendered page. A clean report is evidence for those checks only, not a design score.
 
 ## Sources
 

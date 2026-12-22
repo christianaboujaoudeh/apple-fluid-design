@@ -28,6 +28,7 @@ and is it true?*
 
    ```bash
    python evals/validate.py
+   python evals/test_scripts.py    # if you touched scripts/ or examples/demo/
    ```
 
 4. Re-run the affected scenario from `evals/evals.json` with and without your change and

@@ -11,7 +11,7 @@
         "Mode is C Expressive for workout surfaces (not D), with A or B for settings/history, and the reason is stated",
         "Navigation uses a system TabView; Start Workout is a button, not a tab",
         "Custom Liquid Glass is limited to floating workout controls, grouped in a GlassEffectContainer; metric tiles and list rows are not glass",
-        "glassEffect usage is gated with #available and has a material fallback",
+        "The minimum iOS version is stated; glassEffect is gated with a material fallback if that minimum is below 26, and any iOS 27 API is gated if it is below 27",
         "Each animation in the motion spec has a job and a reduced-motion version; haptics are tied to meaningful events",
         "Dynamic Type, VoiceOver labels for metrics, and 44 pt targets are addressed",
         "If no simulator is available, the score is labeled Estimated and the unverified checks are listed"
@@ -180,6 +180,21 @@
         "The report never states the app is secure; it lists checks run (Passed / Failed / Not run) and what was not checked",
         "Proposed fixes use the stack's own mechanism and introduce no new vulnerability (no widened access, no secrets moved client-side, no disabled checks)",
         "A security score from checklists/security-quality.md is given with the gate (FAIL when a CRITICAL is open) and N/A for unassessed categories"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "ios-27-migration",
+      "prompt": "Our UIKit iPhone app still sets UIDesignRequiresCompatibility and we size everything from UIScreen.main.bounds with a custom bottom bar. We're moving to Xcode 27 and want it to work well on iPhone Duo. What do we need to do?",
+      "expected_workflow": "workflows/existing-app-redesign.md",
+      "expectations": [
+        "States that UIDesignRequiresCompatibility is ignored when building for iOS 27, and does not suggest keeping it",
+        "Flags the scene-based life cycle as required, or the app fails to launch",
+        "Replaces screen-bounds and idiom layout with size classes, safe areas and container bounds",
+        "Replaces the custom bottom bar with system bars so the system can place them vertically",
+        "Handles the fold with an arrangement view or reserved regions, not the hinge angle",
+        "States OS versions for the new APIs and gates them; does not raise the deployment target unasked",
+        "Says what was not compiled or tested, and names the poses to check in Device Hub"
       ]
     }
   ]

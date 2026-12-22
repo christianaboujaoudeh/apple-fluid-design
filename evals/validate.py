@@ -50,7 +50,7 @@ else:
 
 md_files = sorted(ROOT.rglob("*.md"))
 path_re = re.compile(
-    r"(?<![\w/.-])((?:references|workflows|checklists|examples|evals|docs|security)/[\w./-]+\.(?:md|html|json|py|jpg|png)"
+    r"(?<![\w/.-])((?:references|workflows|checklists|examples|evals|docs|security|scripts)/[\w./-]+\.(?:md|html|json|py|mjs|jpg|png)"
     r"|(?:SKILL|README|ATTRIBUTION|CHANGELOG|CONTRIBUTING)\.md|LICENSE)(?![\w-])"
 )
 mentioned = {}

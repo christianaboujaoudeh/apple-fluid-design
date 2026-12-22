@@ -20,13 +20,21 @@ State the evidence level at the top of the report. Never present an estimate as 
 Use whatever the environment offers; do not skip this when a tool exists.
 
 **Web / PWA**
-1. Start the dev server (or open the file) and load it in the available browser tool.
-2. Screenshot at 375, 768 and 1280 px wide; light and dark (emulate `prefers-color-scheme`).
-3. Read computed colors and sizes from the DOM for contrast and target checks.
-4. Emulate `prefers-reduced-motion`, and `prefers-reduced-transparency` / `prefers-contrast`
-   where supported.
-5. Zoom to 200%; tab through the primary journey with the keyboard.
-6. Operate each animated interaction; interrupt and reverse it.
+1. Start the dev server (or use the file) and run the inspector from the project folder:
+   `node <skill folder>/scripts/inspect-web.mjs <url> --out <temp folder>`. It screenshots 375, 768
+   and 1280 px in light and dark, and measures contrast, targets, names, overflow, translucent
+   surfaces, and reduced motion / reduced transparency / increased contrast.
+   Add `--click '<selector>'` to inspect an opened sheet, menu or dialog.
+2. **Open the screenshots.** The script measures; it cannot judge hierarchy, spacing or taste.
+3. Triage each finding. A FAIL is a measurement; a WARN is a question. Cover by hand what the
+   report lists under "Not measured".
+4. Zoom to 200%; tab through the primary journey with the keyboard.
+5. Operate each animated interaction; interrupt and reverse it.
+6. After fixes, run it again and report the before and after counts.
+
+It needs Node, `playwright-core` and a Chromium-based browser. If they are missing, ask before
+installing anything, or do the same checks with the browser tool you have: the three widths, both
+appearances, computed colors through `scripts/contrast.py`, emulated settings.
 
 **Apple platforms**
 1. Build: `xcodebuild -scheme <Scheme> -destination 'platform=iOS Simulator,name=<Device>' build`.
@@ -36,6 +44,7 @@ Use whatever the environment offers; do not skip this when a tool exists.
 5. If no Mac toolchain is available (for example on Windows or Linux), say so: review the code,
    mark every visual category Estimated, and list what the user should check in Xcode previews
    and the Accessibility Inspector.
+6. iPhone app on the 27 SDK: also check resized windows and iPhone Duo poses in Xcode's Device Hub.
 
 **Flutter / React Native**: run on a simulator, emulator or web target when available and capture
 as above; otherwise review code and mark as Estimated.

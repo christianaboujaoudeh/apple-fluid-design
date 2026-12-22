@@ -8,7 +8,7 @@
 ```text
 Product / purpose:      Track runs and strength sessions; show progress that motivates.
 Audience & context:     Recreational athletes; outdoors, one hand, sweaty, glancing mid-workout.
-Platform & framework:   iOS 26+ SwiftUI (fallback materials to iOS 18).
+Platform & framework:   SwiftUI, iOS 26+ (assumed, and said so); iOS 27 APIs gated.
 Primary tasks:          1 Start a workout  2 Read live metrics  3 Review progress
 Content hierarchy:      Live metric > start action > weekly trend > history
 Functional complexity:  Medium
@@ -113,7 +113,7 @@ struct LiveWorkoutView: View {
 }
 ```
 
-Below iOS 26 the controls use `.background(.regularMaterial, in: .circle)` behind
+If the user needs a version below iOS 26, the controls use `.background(.regularMaterial, in: .circle)` behind
 `if #available(iOS 26, *)` (pattern in `references/liquid-glass.md`).
 
 ## Correct vs. incorrect here

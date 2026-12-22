@@ -36,6 +36,11 @@ Facts, terminology and guidance were summarized in original wording from public 
   *Designing Audio-Haptic Experiences* (2019), *Meet Liquid Glass*, *Get to know the new design
   system*, *Build a SwiftUI app with the new design* (2025)
 
+- Checked 2026-12-22 for the 27 releases: *Designing for iPhone Duo*, *Designing for macOS*,
+  *Gestures*, *Pointing devices*, *Layout*, *Tab bars*, *Toolbars* (HIG); *Preparing your app for
+  iPhone Duo*, *Adopting Liquid Glass*, `UIDesignRequiresCompatibility`, *Transitioning to the UIKit
+  scene-based life cycle*, SwiftUI and UIKit updates, iOS 27 release notes
+
 Apple's documentation is © Apple Inc. This skill does not reproduce it. Apple, Liquid Glass,
 SF Pro, SF Symbols, SwiftUI, UIKit, AppKit, iOS, iPadOS, macOS and Apple Pay are trademarks of
 Apple Inc. This project is not affiliated with or endorsed by Apple.

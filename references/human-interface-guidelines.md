@@ -22,7 +22,7 @@ that is not here or on Apple's site, label it as judgment.
   (`.tabViewStyle(.sidebarAdaptable)`).
 - **Navigation stack** for hierarchy: push right, back at top-leading, edge-swipe back always works.
 - **Toolbars** hold actions for the current view. One prominent action at most (Done, Save);
-  overflow goes into a More menu. Prefer symbols with clear meaning; use text when a symbol is
+  overflow goes into the system overflow menu. Give every item a title as well as a symbol. Prefer symbols with clear meaning; use text when a symbol is
   ambiguous.
 - **Search** gets a primary position when it matters: a search tab or a bottom-reachable field.
 - **Sheets** for a single focused task. One at a time, grabber if resizable, swipe-to-dismiss plus
@@ -41,6 +41,7 @@ that is not here or on Apple's site, label it as judgment.
 - **Sidebar + content (+ inspector)** via split views; sidebars are collapsible, at most two
   levels deep.
 - Windows resize fluidly, remember size, support multiple windows and full screen.
+- Some Macs have a touch display: no hover-only essentials (`references/apple-platforms-27.md`).
 - Pointer feedback on everything interactive; right-click context menus; full keyboard access.
 - Denser layout than iOS: 13 pt body, smaller controls, more visible at once.
 - Settings open in a dedicated Settings window from the app menu.

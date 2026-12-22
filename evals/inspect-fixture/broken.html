@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspector fixture: deliberate defects</title>
+<!-- Every defect here is on purpose. evals/test_scripts.py checks that inspect-web.mjs finds each one. -->
+<style>
+body { margin: 0; font: 16px system-ui, sans-serif; background: #fff; color: #000; }
+.bar { position: sticky; top: 0; padding: 12px; background: rgb(255 255 255 / 0.68); backdrop-filter: blur(20px); }
+.bar .accent { color: #0066db; }                       /* accent text on a translucent bar */
+.bar .chip { backdrop-filter: blur(8px); background: rgb(255 255 255 / 0.9); } /* glass on glass */
+.card { margin: 16px; padding: 16px; background: rgb(240 240 240 / 0.95); backdrop-filter: blur(12px); } /* glass on content */
+.pale { color: #9a9a9a; }                              /* 2.8:1 */
+.good { color: #5c5c61; }                              /* 6.6:1: must NOT be reported */
+.tiny { font-size: 9px; }
+.small-btn { width: 20px; height: 20px; padding: 0; border: 0; background: #ddd; }
+.wide { width: 900px; height: 10px; background: #ddd; }
+.photo { background: linear-gradient(#000, #fff); }
+.spin { width: 24px; height: 24px; background: #06c; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+</style>
+</head>
+<body>
+<header class="bar"><span class="accent">Accent label</span> <span class="chip">Chip</span></header>
+<main>
+  <section class="card"><p class="pale">Pale text</p><p class="good">Good text</p><p class="tiny">Tiny text</p></section>
+  <button class="small-btn"></button>
+  <img width="40" height="40" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=">
+  <div class="spin"></div>
+  <p class="photo">Text on a gradient</p>
+  <div class="wide"></div>
+</main>
+</body>
+</html>

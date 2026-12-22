@@ -19,6 +19,8 @@ what that stack can honestly do.
 
 ## SwiftUI (preferred for new Apple apps)
 
+- Read `references/apple-platforms-27.md` first: SDK requirements, minimum OS, new toolbar and
+  layout APIs, iPhone Duo, touch on the Mac.
 - Structure: `TabView` / `NavigationSplitView` root, `NavigationStack` per tab, `.toolbar`,
   `.sheet`, `.searchable`, `List`/`Form`. These adopt the current system design for free.
 - State: `@Observable` models, `@State`/`@Binding`/`@Environment`. Small views, extracted
@@ -32,6 +34,7 @@ what that stack can honestly do.
 
 ## UIKit / AppKit
 
+- The scene-based life cycle is required when building with the 27 SDK.
 - Use when the codebase is UIKit or you need control SwiftUI lacks (complex collection layouts,
   custom interruptible transitions, text systems).
 - `UICollectionView` compositional layout + diffable data sources; `UISheetPresentationController`

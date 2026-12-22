@@ -2,6 +2,24 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com). Versioning: [SemVer](https://semver.org).
 
+## [1.2.0] — 2026-12-22
+
+### Added
+- `references/apple-platforms-27.md`: iOS, iPadOS and macOS 27 requirements and APIs with the
+  version each needs, iPhone Duo, touch on the Mac, and how to read Apple's docs as Markdown.
+- `scripts/inspect-web.mjs`: renders a web page in nine configurations and measures it.
+- `scripts/contrast.py`: WCAG contrast, including the worst case for translucent fills.
+- `evals/test_scripts.py` with a page of planted defects; eval scenario 11 (iOS 27 migration).
+
+### Fixed
+- `UIDesignRequiresCompatibility` was described as a temporary migration crutch. The system ignores
+  it when an app is built for 27 or later.
+- Minimum-OS advice assumed iOS 26 was the newest release.
+
+### Changed
+- Web design reviews start with the inspector, then the screenshots.
+- Custom bars use `safeAreaBar`; layouts must survive a resized iPhone app.
+
 ## [1.1.0] — 2026-12-04
 
 ### Added

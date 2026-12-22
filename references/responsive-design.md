@@ -19,8 +19,9 @@ every size; only arrangement changes.
 
 - Use `horizontalSizeClass`/`verticalSizeClass`, `NavigationSplitView`, `ViewThatFits`,
   `Grid`/`LazyVGrid(.adaptive)`, `containerRelativeFrame`, and `.tabViewStyle(.sidebarAdaptable)`.
-- iPad windows are freely resizable (iPadOS 26 windowing): test narrow, half, and full widths —
-  never assume "iPad = regular".
+- iPad windows are freely resizable, and so are iPhone apps built with the 27 SDK: test narrow,
+  half and full widths. Never assume "iPad = regular" or "iPhone = portrait".
+- Folding iPhone (iPhone Duo): `references/apple-platforms-27.md`.
 - Support both orientations unless the task truly requires one.
 - Landscape phone: compact height — collapse large titles, avoid tall fixed headers.
 - Test Dynamic Type XS → AX5; at accessibility sizes switch horizontal stacks to vertical.

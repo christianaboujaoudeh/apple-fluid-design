@@ -90,7 +90,8 @@ scroll-jacking. Provide cross-fades instead. See `motion-principles.md`.
 
 | Check | Tool |
 | --- | --- |
-| Contrast | Compute from actual color values (formula below); DevTools; Xcode Accessibility Inspector |
+| Web page, first pass | `node scripts/inspect-web.mjs <url>`: contrast, targets, names, overflow, settings |
+| Contrast | `python scripts/contrast.py <text> <background>`; DevTools; Xcode Accessibility Inspector |
 | Screen reader | VoiceOver walk-through of the primary journey; Accessibility Inspector audit |
 | Text size | Xcode Dynamic Type variants / Environment Overrides; browser zoom 200% |
 | Reduced motion / transparency / contrast | Simulator Accessibility settings; DevTools Rendering → emulate CSS media features |
