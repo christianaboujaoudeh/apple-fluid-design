@@ -36,6 +36,9 @@ Facts, terminology and guidance were summarized in original wording from public 
   *Designing Audio-Haptic Experiences* (2019), *Meet Liquid Glass*, *Get to know the new design
   system*, *Build a SwiftUI app with the new design* (2025)
 
+- Checked 2026-12-25 for 3D: `Model3D`, `RealityView`, `realityViewCameraControls(_:)`, `CameraControls`,
+  `rotation3DEffect`, SceneKit availability, *Previewing a Model with AR Quick Look*. Also the npm and
+  documentation pages of `@google/model-viewer` (Google) and three.js, and WCAG 2.2 criterion 2.5.7
 - Checked 2026-12-22 for the 27 releases: *Designing for iPhone Duo*, *Designing for macOS*,
   *Gestures*, *Pointing devices*, *Layout*, *Tab bars*, *Toolbars* (HIG); *Preparing your app for
   iPhone Duo*, *Adopting Liquid Glass*, `UIDesignRequiresCompatibility`, *Transitioning to the UIKit

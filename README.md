@@ -30,6 +30,11 @@ material on the floating toolbar and tab bar only.*
 - **Design intelligence, not a style sheet.** Every task starts with a Design Brief and one of
   four design modes chosen from the product — *Native & Functional*, *Premium*, *Expressive*,
   *Flagship* — each with an explicit budget for glass, motion, color and type.
+- **No house style.** The look is derived from each project. Glass, motion, 3D, display type and
+  illustration all start at "no" and are used only when the project gives a reason. The skill tells
+  you what it used, what it refused, and why.
+- **3D when it helps**: a gate and five levels, from a still image to a full scene. Products people
+  turn or look inside can get a model; charts, forms and checkout stay flat.
 - **Ten-phase workflow**: discovery → product structure → design → Liquid Glass → motion →
   security planning → implementation → testing → visual validation → final audit.
 - **Liquid Glass done properly**: the two-layer model, variants, native SwiftUI/UIKit/AppKit
@@ -106,6 +111,7 @@ Add a product-to-detail zoom transition and a draggable bottom sheet to this pag
 Adapt our iOS shopping app design into a responsive PWA with Next.js.
 Create a design system (tokens + components) for our Flutter app.
 Review this screen and score it.
+Design a product page for our ceramic lamps. Would 3D help?
 Audit my application security.
 Check my Firestore rules before we launch.
 Build a team task app with Supabase — set up auth and row-level security properly.
@@ -118,11 +124,13 @@ apple-fluid-design/
 ├── SKILL.md                 Entry point: rules, routing, the ten phases, output contract
 ├── references/              Loaded on demand, one topic each
 │   ├── design-modes.md          The mode-selection engine and per-mode budgets
+│   ├── design-direction.md      Deriving a look from the project; the technique ledger
 │   ├── design-philosophy.md     Principles, restraint, resolving conflicts
 │   ├── human-interface-guidelines.md   Working digest of platform conventions
 │   ├── typography.md · color-and-materials.md · dark-and-light-modes.md
 │   ├── navigation-and-layout.md · component-design.md · responsive-design.md
 │   ├── liquid-glass.md          Layer model, native APIs, honest adaptations
+│   ├── three-d.md               When 3D is worth it, how much, and how to build it
 │   ├── motion-principles.md · animation-and-springs.md · gestures-and-interactions.md
 │   ├── accessibility.md
 │   ├── platform-guidelines.md   Capability matrix and per-stack guidance
@@ -141,7 +149,7 @@ apple-fluid-design/
 │                            engineering-quality, security-quality and release-gates
 ├── examples/                Four worked examples; runnable demos in examples/demo/
 ├── scripts/                 contrast.py (Python) and inspect-web.mjs (Node + playwright-core)
-├── evals/                   Eleven scenarios, fixtures, script tests, results
+├── evals/                   Fifteen scenarios, fixtures, script tests, results
 ├── docs/screenshots/        Captures of the demo
 ├── docs/media/              Promo video, thumbnail, storyboard and the source that renders them
 ├── ATTRIBUTION.md · CHANGELOG.md · CONTRIBUTING.md · LICENSE

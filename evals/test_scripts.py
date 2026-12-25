@@ -83,6 +83,8 @@ else:
         check(f"finds {label}", any(all(p in f for p in parts) for f in found), found)
     check("does not report passing text", not any("good" in f for f in found), found)
     check("lists the gradient as not measured", any("gradient" in k for k in rep["skips"]), rep["skips"])
+    check("text over a drawing is listed, not failed", any("picture" in k for k in rep["skips"]) and not any("Label on drawing" in f for f in found), rep["skips"])
+    check("still fails pale text on a solid layer over a drawing", any("Covered pale" in f for f in found), found)
     check("exits 1 on failures, 9 screenshots", code == 1 and extra == 9, (code, extra))
     for page in pages[1:]:
         code, rep, extra = results[page]

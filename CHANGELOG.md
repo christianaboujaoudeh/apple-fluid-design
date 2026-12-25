@@ -2,6 +2,29 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com). Versioning: [SemVer](https://semver.org).
 
+## [1.3.0] — 2026-12-25
+
+### Added
+- `references/design-direction.md`: derives the look from evidence about the project, with a technique
+  ledger (used, refused, why) and a swap test, so projects do not share a house style.
+- `references/three-d.md`: a gate for 3D, five levels, a ceiling per design mode, behavior,
+  accessibility, performance and failure rules, and which API fits which platform.
+- Rules for moving 3D parts, a promised model that has not arrived, and "will it fit?" questions.
+- A direction-only route for one or more clients.
+- Eval scenarios 12–15: 3D that fits, 3D that should be refused, 3D nobody asked for, and two
+  products that must not look alike.
+
+### Changed
+- Every technique starts at "no", including glass, motion and 3D. New-app and redesign workflows
+  write the ledger, and the design score checks it.
+- Typography: the system font is the default for controls and tools, not for every website. Choosing
+  the voice is a decision per project.
+- Everyday product pages are Mode B or C. Mode D is for launches.
+
+### Fixed
+- `scripts/inspect-web.mjs` failed readable text placed over a drawing. It now lists it as not measured.
+- "Load 3–6 files" contradicted the workflows.
+
 ## [1.2.0] — 2026-12-22
 
 ### Added

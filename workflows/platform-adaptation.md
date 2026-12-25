@@ -19,6 +19,7 @@ Read `references/platform-guidelines.md` (capability matrix) and
 | Sheet with detents | Bottom-sheet `<dialog>` on compact; dialog or side panel on wide | Material bottom sheet | Sheet, popover or inspector |
 | Liquid Glass bars | Translucent adaptation with fallbacks | Opaque / tonal Material surfaces | Native glass, window materials |
 | SF Symbols | Open icon set | Material Symbols | SF Symbols |
+| 3D model (`references/three-d.md`) | `<model-viewer>` or three.js, with a poster | Check the renderer; still image if unsure | RealityKit |
 | Haptics | None on iOS Safari; optional on Android | Platform haptics | None |
 | Large title | Collapsing header | Large top app bar | Window title / toolbar |
 | Long-press context menu | Right-click + visible "more" button | Long-press menu | Right-click |

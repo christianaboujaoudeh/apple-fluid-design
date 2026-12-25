@@ -1,3 +1,42 @@
+# Test Results — v1.3.0 (2026-12-25)
+
+## Design-choice scenarios 12–15
+
+**Method.** One fresh agent per scenario read a copy of the skill without `evals/` and followed it for
+the prompt. The skill's author graded the files and screens against expectations written beforehand.
+Single runs, author-graded, **no without-skill baseline**: they show the skill reaching these choices,
+not that a model without it would fail to.
+
+| # | Scenario | Met | 3D decision |
+| --- | --- | --- | --- |
+| 12 | Folding e-bike product page | 7 / 7 | Used for the fold, with a slider. Flat drawings to scale for the trunk |
+| 13 | Hospital dashboard, client asks for 3D charts and pills | 5 / 5 | Refused with reasons; training or launch material offered |
+| 14 | Essay reading app | 4 / 4 | Refused, including a page curl |
+| 15 | Dental booking and motorcycle parts | 4 / 5 | Refused for both. Missed: both rendered in the same system font |
+| | **First round** | **20 / 21** | |
+
+**Two problems found, then retested**
+- *Hint in the skill.* `references/design-direction.md` had a worked example close to scenario 13. It was
+  replaced, a hospital row was also removed from the retest copy, and a direction-only rerun met 5 / 5.
+- *Same font everywhere.* All three web projects in the first round used the system font. After the typography change,
+  a rerun of scenario 15 met 5 / 5: Andika for the clinic, Libre Franklin and Plex Mono for the parts shop.
+
+The agents also reported contradictions and gaps, which were fixed: serif rules, loading advice, insistent
+clients, moving 3D parts, missing models. The last wording fixes came after the final rerun and have
+not been tested by an agent.
+
+## Scripts and snippets
+
+`evals/validate.py` and `evals/test_scripts.py` pass. The web snippet in `references/three-d.md` was run
+as written in Edge with a generated model: the view buttons work from the keyboard, and under Reduce
+Motion the camera jumps instead of gliding. Apple API names, platforms and versions were read from
+Apple's documentation.
+
+**Not tested:** Swift was never compiled. Nothing ran on a phone, in Safari or with a screen reader. The
+e-bike used a coded stand-in, not a real engineering model.
+
+---
+
 # Test Results — v1.2.0 (2026-12-22)
 
 **Scripts** (`python evals/test_scripts.py`, Chromium on Windows): all checks pass. The inspector

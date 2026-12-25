@@ -23,12 +23,16 @@ Read `references/navigation-and-layout.md`.
    security needs (sign-in, account, permission and error states) in the tree.
 
 ## Phase 3 — Design
-Direction — read `references/design-philosophy.md`, `references/typography.md`,
-`references/color-and-materials.md`:
-1. State the feeling in three words (e.g. "calm, precise, warm").
-2. Choose type stance, palette roles (with contrast numbers), shape language, and the single
+Direction — read `references/design-direction.md`, `references/design-philosophy.md`,
+`references/typography.md`, `references/color-and-materials.md`:
+1. Collect the evidence, then write the DIRECTION block. Each line names a fact about this project.
+2. Fill in the technique ledger: glass, motion, 3D and the rest, used or refused, per surface. Read
+   `references/three-d.md` only if 3D passes its test or the user asked for it.
+3. Choose type stance, palette roles (with contrast numbers), shape language, and the single
    signature moment — all inside the mode's budget.
-3. Self-critique: would this direction fit a different product equally well? If yes, revise.
+4. Run the swap test: would this direction fit a different product equally well? If yes, revise.
+
+**Gate:** direction and ledger written, with at least one refusal that has a reason.
 
 System — read `references/component-design.md`, `references/dark-and-light-modes.md`,
 `references/responsive-design.md`. Produce the token sheet and the component list with states.

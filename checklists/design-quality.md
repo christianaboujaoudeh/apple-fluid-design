@@ -38,7 +38,7 @@ consistency at 5/10.
 | 3 | Familiarity: system patterns, consistent behavior, clear wayfinding |
 | 3 | Agency: undo, cancel, exits, no forced flows |
 | 3 | Craft: consistent radii, icons, alignment; nothing arbitrary |
-| 3 | Right design mode for the product; no template look or purposeless decoration |
+| 3 | Right mode; every technique (glass, motion, 3D…) justified by the project; passes the swap test |
 
 ## 4. Liquid Glass implementation — 15
 

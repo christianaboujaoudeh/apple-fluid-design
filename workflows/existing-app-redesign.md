@@ -19,6 +19,10 @@ Use when there is already a UI (code, screenshots, or a live URL) to improve.
 
 State the level and what will be **kept** (familiar patterns, brand equity, muscle memory).
 
+The current identity is the starting direction. Write the technique ledger
+(`references/design-direction.md`) for what you add **and** for what is already there, so habits get
+questioned too. Adding 3D needs the gate in `references/three-d.md`.
+
 ## 3. Plan the changes
 - Order: accessibility → platform conventions → hierarchy/layout → system consistency → glass →
   motion → polish.

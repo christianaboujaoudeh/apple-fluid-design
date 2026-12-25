@@ -4,16 +4,16 @@ description: >
   Apple-inspired app design and development intelligence: design, architect, build, animate,
   secure, test and review polished apps. Use when the user wants to design a new app or screen,
   redesign or "make it feel like Apple", build a design system, add Liquid Glass, spring
-  animations, gestures or transitions, adapt a design across iOS, macOS, web, PWA, React,
+  animations, gestures, transitions, 3D or depth effects, adapt a design across iOS, macOS, web, PWA, React,
   Next.js, Vue, React Native or Flutter, audit UI quality or accessibility, or secure an app:
   "audit my application security", Firebase/Firestore rules, Supabase RLS, auth, authorization,
-  API security, exposed secrets, vulnerable dependencies. Picks a design mode from the product,
+  API security, exposed secrets, vulnerable dependencies. Derives the look from each project,
   keeps glass on the functional layer, plans security before code using OWASP Top 10, ASVS and
   MASVS, and reports design, engineering and security as separate gates with verified versus
   estimated results. Independent project, not affiliated with Apple or OWASP.
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Apple Fluid Design
@@ -25,7 +25,8 @@ product, build them securely, then check them.
 
 ## Non-negotiables
 
-1. **Analyze before styling.** Never pick colors, glass or motion before the Design Brief exists.
+1. **Analyze before styling; no house style.** Colors, glass, motion and 3D come after the Design
+   Brief, and each needs a reason from **this** project. Every technique starts at "no".
 2. **Content leads, chrome recedes.** Liquid Glass and translucency live only on the floating
    functional layer (bars, toolbars, sidebars, sheets, popovers, floating controls). Never on
    cards, list rows, or page sections.
@@ -44,19 +45,20 @@ product, build them securely, then check them.
 8. **Look at what you built.** When a browser, simulator or screenshot tool exists, render and
    inspect before declaring done. For web, `scripts/inspect-web.mjs` does the measuring. Report scores as **Verified** (inspected) or **Estimated**.
 9. **Security is designed in, not bolted on.** Authorization lives on the server or in database
-   rules, never in hidden buttons. Secrets never reach client code. Use the stack's own
-   mechanism (Firestore rules, RLS, Keychain) before generic advice. Never call an app "secure":
-   report what was checked, what was found, and what was not checked.
+   rules, never in hidden buttons. Secrets never reach client code. Use the stack's own mechanism
+   first. Never call an app "secure": report what was checked, found, and not checked.
 
 ## Route the request
 
 | The user wants | Open this workflow |
 | --- | --- |
 | A new app, screen, or product concept | `workflows/new-app-design.md` |
+| Only a visual direction, for one client or several | Brief, then `references/design-direction.md`: one direction and ledger per client, key colors with ratios, one line each on dark mode and security. Skip the rest of the output contract |
 | To redesign / modernize / "make it feel Apple" an existing app | `workflows/existing-app-redesign.md` |
 | Tokens, components, a design system | `workflows/design-system-creation.md` |
 | Animations, transitions, gestures, micro-interactions | `workflows/motion-implementation.md` |
 | Glass, blur, translucent bars, "Liquid Glass" | `workflows/liquid-glass-implementation.md` |
+| 3D, depth, tilt, a model viewer, AR | the build workflow, after the gate in `references/three-d.md` |
 | The same design on another platform or framework | `workflows/platform-adaptation.md` |
 | A design review, critique, UI audit, or design score | `workflows/design-review.md` |
 | "Audit my application security", vulnerabilities, rules/RLS review, exposed keys | `workflows/security-audit.md` |
@@ -75,7 +77,7 @@ Full workflows expand these. Skip none silently; if a phase does not apply, say 
 | --- | --- | --- | --- |
 | 1 | Discovery | Design Brief (below) | `references/design-modes.md` |
 | 2 | Product structure | Architecture, navigation model, screen list, primary journeys | `references/navigation-and-layout.md` |
-| 3 | Design | Mode, type, color, tokens, components, states | `references/design-philosophy.md`, `typography.md`, `color-and-materials.md`, `component-design.md`, `responsive-design.md`, `dark-and-light-modes.md` |
+| 3 | Design | Direction, technique ledger, tokens, components, states | `references/design-direction.md`, `design-philosophy.md`, `typography.md`, `color-and-materials.md`, `component-design.md`, `responsive-design.md`, `dark-and-light-modes.md` |
 | 4 | Liquid Glass | Glass map: which surfaces, which variant, fallbacks | `references/liquid-glass.md` |
 | 5 | Motion | Motion spec: each animation's job, curve, interruption, reduced-motion version | `references/motion-principles.md`, `animation-and-springs.md`, `gestures-and-interactions.md` |
 | 6 | Security planning | Security Plan: assets, trust boundaries, auth, one authorization sentence per resource, threats | `security/security-principles.md`, `security/threat-modeling.md` |
@@ -84,7 +86,7 @@ Full workflows expand these. Skip none silently; if a phase does not apply, say 
 | 9 | Visual validation | Screenshots at key sizes, light + dark; fixes re-inspected | `workflows/design-review.md` |
 | 10 | Final audit | Three independent gates: design, engineering, security | `checklists/release-gates.md` |
 
-**Load lazily.** Read only what the current phase needs — typically 3–6 files per task.
+**Load lazily.** Open a file when its phase starts, not all at once; skip any that changes no decision.
 `references/human-interface-guidelines.md` and `accessibility.md` are worth loading for any
 Apple-platform build. For security, start at `security/security-principles.md`; it routes to
 the 2–4 topic files the task needs (Firebase, Supabase, Next.js, SwiftUI… each has specifics).
@@ -110,8 +112,8 @@ Design mode:            A Native & Functional | B Premium | C Expressive | D Fla
 Signature moment:       the one element people will remember (or "none — utility")
 ```
 
-Mode selection is a reasoned decision from the brief, not a taste. The rules, signals, and
-per-mode budgets for glass, motion, and type are in `references/design-modes.md`. Quick read:
+The mode sets **how much** expression (`references/design-modes.md`); the direction sets **which**
+(`references/design-direction.md`). Quick read:
 
 - **A Native & Functional** — tools, utilities, enterprise, forms, high frequency. System
   everything, glass only where the system puts it, minimal motion.
@@ -130,7 +132,7 @@ restrained premium ones.
 
 For design work, deliver in this order and keep each part tight:
 
-1. **Design Brief** (Phase 1) and the **mode decision**.
+1. **Design Brief**, **mode decision** and **technique ledger**: what was used and refused, and why.
 2. **Structure**: navigation model + screen list (ASCII wireframe of the key screen at compact and
    regular width when layout matters).
 3. **System**: tokens (type scale, color roles with light/dark values and contrast ratios,
@@ -144,9 +146,8 @@ For design work, deliver in this order and keep each part tight:
    CRITICAL security finding first, then what you inspected and how, scores marked Verified or
    Estimated, what you fixed, what is still open.
 
-Size the write-up to the request. Lead with the decisions and the code; keep tables to the rows
-that matter; aim for roughly 150 lines of prose or fewer unless the user asked for a full
-specification. A longer answer is not a better one.
+Size the write-up to the request: decisions and code first, only the table rows that matter, about
+150 lines of prose or fewer unless the user asked for a full specification.
 
 For design reviews, use the report format in `workflows/design-review.md`; for security audits,
 the one in `workflows/security-audit.md`.
@@ -159,6 +160,7 @@ the one in `workflows/security-audit.md`.
 | Expense tracker, daily use | Glass cards on a gradient mesh, bouncy entrance on every row | Mode A/B: grouped lists, system bars, one tinted primary action, no row animation |
 | Fitness workout screen | Static modal with fade | Mode C: live metrics as content, glass floating controls over a map, sheet that tracks the finger |
 | Web dashboard "with Liquid Glass" | `backdrop-filter` on every widget | Opaque widget surfaces; glass only on the sticky toolbar and the command palette |
+| "Add 3D" to a product page and a sales report | The same spinning object on both | A model people can turn on the product page; flat charts in the report, and say why |
 | Button press feedback | 400 ms scale-bounce on click | Instant press state on pointer-down, ~100 ms, settles with a critically damped spring |
 | Reduced motion on | Disable all feedback | Replace slides/morphs with short cross-fades; keep state color changes |
 | Flutter app targeting Android too | Fake iOS glass tab bar on Android | Platform-adaptive: Cupertino-style on iOS, Material navigation on Android, shared tokens |
@@ -185,7 +187,7 @@ assessed", never a guessed number. Design below 85 with tools available → refi
 Run these; don't read them. They live in this skill's folder.
 
 - `python scripts/contrast.py "<text>" "<background>"` — WCAG ratio, with the worst case for
-  translucent fills. Use it for every ratio you state.
+  translucent fills. Use it for every ratio you state; add `--min 3` for borders, icons and large text.
 - `node scripts/inspect-web.mjs <url or file> --out <temp folder>` — screenshots and measurements
   of a rendered page. A clean report is evidence for those checks only, not a design score.
 

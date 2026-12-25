@@ -99,7 +99,7 @@ Also avoid for everyone: full-screen moving backgrounds, slow large oscillations
 | A | System transitions and instant feedback only |
 | B | + matched/zoom transition where it explains hierarchy; critically damped springs |
 | C | + gesture-driven sheets/cards with momentum; one choreographed moment per flow; meaningful haptics |
-| D | + shared-element sequences, scroll storytelling, depth/parallax; mandatory static alternative |
+| D | + shared-element sequences, scroll storytelling, depth/parallax (3D: `three-d.md`); mandatory static alternative |
 
 ## Motion spec template (Phase 5 output)
 

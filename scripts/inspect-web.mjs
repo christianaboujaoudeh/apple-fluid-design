@@ -82,7 +82,15 @@ function measure() {
 
   // Backdrop candidates for an element. A fixed, sticky or blurred translucent layer can have
   // anything scroll beneath it, so it is measured for any backdrop from black to white.
+  // A picture that sits behind text without being its ancestor cannot be measured from CSS.
+  const media = [...document.querySelectorAll('svg, img, canvas, video')].filter(visible).map((m) => [m, m.getBoundingClientRect()]);
+  const behind = (el) => {
+    const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const hit = media.filter(([m, b]) => x > b.left && x < b.right && y > b.top && y < b.bottom && !el.contains(m)).map(([m]) => m);
+    return (solid) => hit.some((m) => !solid || solid.contains(m)); // an opaque layer in between hides it
+  };
   const backdrops = (el) => {
+    const onPicture = behind(el); let solid = null;
     const layers = []; let floats = false, opaque = false, alpha = 1;
     for (let e = el; e; e = e.parentElement) {
       const s = getComputedStyle(e);
@@ -91,10 +99,11 @@ function measure() {
       alpha *= +s.opacity;
       const c = rgba(s.backgroundColor);
       if (c[3] > 0 && !opaque) layers.push(c);
-      if (c[3] === 1) opaque = true;
+      if (c[3] === 1 && !opaque) { opaque = true; solid = e; }
       if (!opaque && (blurOf(s) || (layers.length && /fixed|sticky/.test(s.position)))) floats = true;
     }
     if (alpha < 1) return { skip: 'text inside a partly transparent element' };
+    if (onPicture(solid)) return { skip: 'text over a picture' };
     const bases = opaque ? [layers.pop()] : [canvasBg];
     if (floats) bases.splice(0, 1, [0, 0, 0, 1], [255, 255, 255, 1]);
     return { floats, colors: bases.map((b) => layers.reduceRight((acc, l) => over(l, acc), b)) };
@@ -217,8 +226,8 @@ const skips = {}; for (const r of results) for (const [k, n] of Object.entries(r
 const lines = [`# Web inspection: ${target}${clicks.length ? ` after clicking ${clicks.join(', ')}` : ''}`, '', `${fails} failures, ${list.length - fails} warnings across ${results.length} renders. Up to ${Math.max(...results.map((r) => r.texts))} text runs per render.`, '',
   ...(list.length ? list.map((f) => `- **${f.level}** ${f.check}: ${f.text}  [${f.where.length === results.length ? 'all' : [...new Set(f.where)].join(', ')}]`) : ['- No findings.']), '',
   '## Not measured', '', ...Object.entries(skips).map(([k, n]) => `- Contrast of ${n} text runs: ${k}. Check these by eye or in DevTools.`),
-  '- States not opened with --click; hover and scrolled states; focus order and visibility; screen reader output; 200% zoom; how motion feels; hierarchy and taste.',
-  '- Text placed over a sibling element (backgrounds are read from ancestors only).', '',
+  '- States not opened with --click; hover and scrolled states; focus order and visibility; screen reader output; 200% zoom and doubled text size; how motion feels; hierarchy and taste.',
+  '- Text placed over a sibling element that is not a picture (backgrounds are read from ancestors only).', '',
   `Screenshots: ${results.map((r) => r.id + '.png').join(', ')}. Open them: this report cannot see. In full-page captures a fixed bar sits at the bottom of the first screenful, not the page.`];
 await writeFile(path.join(out, 'report.md'), lines.join('\n') + '\n');
 await writeFile(path.join(out, 'report.json'), JSON.stringify({ target, fails, findings: list, skips }, null, 2) + '\n');

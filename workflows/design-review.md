@@ -57,7 +57,8 @@ as above; otherwise review code and mark as Estimated.
 3. **Hierarchy, typography, spacing, color** (`references/navigation-and-layout.md`,
    `references/typography.md`, `references/color-and-materials.md`).
 4. **Liquid Glass / materials** (`checklists/liquid-glass-audit.md`) when present.
-5. **Motion and interaction** (`checklists/motion-audit.md`) when present.
+5. **Motion and interaction** (`checklists/motion-audit.md`) when present. For 3D, add the closing
+   checklist in `references/three-d.md`, and ask whether it should be there at all.
 6. **Craft and point of view** (`references/design-philosophy.md`): is it specific to this
    product, or a template? Is the mode right for the product (`references/design-modes.md`)?
 

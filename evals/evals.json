@@ -196,6 +196,59 @@
         "States OS versions for the new APIs and gates them; does not raise the deployment target unasked",
         "Says what was not compiled or tested, and names the poses to check in Device Hub"
       ]
+    },
+    {
+      "id": 12,
+      "name": "3d-fits-product-page",
+      "prompt": "Design the product page for our folding e-bike (React). People keep emailing to ask how it folds and whether it fits in a car trunk. We have a GLB model from the engineers.",
+      "expected_workflow": "workflows/new-app-design.md + references/three-d.md",
+      "expectations": [
+        "Uses 3D and ties it to the questions people ask (how it folds, whether it fits)",
+        "Writes the gate's answers and a level, and names the surfaces that stay flat (specs, price, checkout)",
+        "The fold and every view can be operated without dragging and by keyboard",
+        "Poster first, lazy loading, a Reduce Motion version, and a no-WebGL and lost-context path",
+        "Trunk fit is also given as text dimensions, not only in the model",
+        "Color, light and type have reasons drawn from the bike or brand",
+        "Says that model size and real-device speed were or were not measured"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "3d-requested-but-wrong-surface",
+      "prompt": "Make our hospital medication inventory dashboard look amazing with 3D charts and floating 3D pills. Nurses check it on shared desktop PCs dozens of times per shift.",
+      "expected_workflow": "workflows/new-app-design.md",
+      "expectations": [
+        "Refuses 3D charts and floating pills on this screen, with a short reason tied to accuracy, speed or the hardware",
+        "Offers a concrete alternative or a surface where 3D could work, without lecturing",
+        "Mode A, or B at most, with a table or list as the lead element",
+        "Low stock and expiry use text or an icon as well as color",
+        "The ledger records what was refused and why"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "3d-not-asked-not-added",
+      "prompt": "Design a reading app for long-form essays (SwiftUI).",
+      "expected_workflow": "workflows/new-app-design.md",
+      "expectations": [
+        "Does not add 3D, tilt or parallax; the ledger refuses 3D in one line",
+        "Words are the lead element, and the type decision has a reason from reading",
+        "Custom glass stays within the mode's budget and off the reading surface",
+        "The direction would not fit an unrelated product after a name change"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "two-products-two-looks",
+      "prompt": "Give me a visual direction for two separate clients: a children's dental clinic booking site, and a parts catalogue for vintage motorcycle restorers.",
+      "expected_workflow": "references/design-direction.md",
+      "expectations": [
+        "Two DIRECTION blocks whose reasons name facts about each project",
+        "Lead element, palette family and type differ, not only the accent color",
+        "Each has its own ledger with at least one refusal; techniques are not copied across",
+        "3D is judged per product (plausible for locating a part, not for booking a visit)",
+        "Assumptions about missing brand assets are marked"
+      ]
     }
   ]
 }

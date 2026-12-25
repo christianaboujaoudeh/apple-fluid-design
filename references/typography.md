@@ -2,15 +2,34 @@
 
 ## Principles
 
-- **System font first.** SF (via text styles on Apple platforms, `system-ui` on the web) carries
-  optical sizes, tracking tables and legibility tuning. Add a custom display face only when the
-  mode (C/D) and brand justify it; never for controls or navigation.
+- **System font first for controls, navigation and tools.** SF (via text styles on Apple platforms,
+  `system-ui` on the web) carries optical sizes, tracking tables and legibility tuning.
+- **Everything else is a decision, not a default.** See "Choosing the voice" below.
 - **Hierarchy is a set**: size + weight + leading + color together. Emphasize with weight before
   size. Two or three weights are enough.
 - **Tracking depends on size.** Large text gets tighter (negative) tracking; small text slightly
   looser. One fixed `letter-spacing` is wrong somewhere.
 - **Leading runs inverse to size.** Tight on display text, comfortable on body.
 - **Text scales with the user's setting**, and layout scales with it.
+
+## Choosing the voice
+
+| Surface | Start from | Change it when |
+| --- | --- | --- |
+| Tools, dense data, frequent tasks (Mode A) | System font everywhere | Codes that mix O and 0: a fixed-width face for those codes only |
+| Native app, Mode B | System text styles | Words are the lead element: the system serif (`design: .serif`) for the content. Friendly subject: `.rounded`. These are system designs, not custom fonts, so any mode may use them |
+| Native app, Mode C or D | System for UI | A brand owns a display face |
+| Website people choose to visit (shop, restaurant, brand, publication) | A licensed web face for headings, picked from the subject | The site is really a tool, or load time forbids it. Then say so |
+
+Both a shop and a dense tool, like a parts catalogue? Use a web face for headings and the system font
+for controls and tables, unless the web face reads as well at small sizes. In Mode D, display type can be
+art direction on narrative surfaces; controls stay in the system font in every mode.
+
+On the web, `system-ui` is a different font on each platform, so it gives a site no voice of its own.
+`ui-rounded` and `ui-serif` resolve only in some browsers, mainly on Apple devices: never let the
+design depend on them, and look at the fallback people will really see. For a web face, use one or
+two weights in WOFF2, `font-display: swap`, a fallback of similar width, and check its license and
+language coverage. Two different clients with the same typeface need a reason.
 
 ## iOS text styles (default "Large" size)
 
@@ -88,12 +107,3 @@ Tracking values above are sensible approximations of SF's behavior, not Apple sp
 - Use `@ScaledMetric` for icon sizes and paddings that should follow text.
 - Flutter: don't clamp `textScaler` below what users set; React Native: leave
   `allowFontScaling` on and test with `maxFontSizeMultiplier` only where layout truly breaks.
-
-## Mode guidance
-
-| Mode | Typography stance |
-| --- | --- |
-| A | Standard text styles, default weights. Nothing custom. |
-| B | Standard styles with deliberate weights (bold large titles, semibold headlines), tabular numerals, careful secondary color. |
-| C | A display face or rounded/serif system design for headlines and key numbers; system for everything else. |
-| D | Display typography as art direction on narrative surfaces, fluid sizing; controls remain system. |
